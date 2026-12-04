@@ -433,19 +433,19 @@ em { font-style: normal; color: var(--verde-cla); }
 @keyframes grade { to { background-position: 0 34px, 34px 0; } }
 .orb { position: absolute; inset: 0; pointer-events: none; }
 .orb-tras { z-index: 1; } .orb-frente { z-index: 3; }
-.anel-caixa { position: absolute; left: -8%; right: -8%; display: grid; place-items: center; }
-.anel-caixa.c1 { top: 56%; height: 16%; } .anel-caixa.c2 { top: 36%; height: 12%; left: 6%; right: 6%; }
+.anel-caixa { position: absolute; left: -8%; right: -8%; }
+.anel-caixa.c1 { top: 47%; height: 16%; transform: rotate(4deg); } .anel-caixa.c2 { top: 30%; height: 12%; left: 6%; right: 6%; transform: rotate(-7deg); }
 .orb-tras .anel-caixa { clip-path: inset(-300% -5% 50% -5%); }
 .orb-frente .anel-caixa { clip-path: inset(50% -5% -300% -5%); }
-.anel { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(125,187,169,.75); position: relative;
+.anel { display: block; position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 1; margin-top: -50%; border-radius: 50%; border: 1.5px solid rgba(125,187,169,.75);
   box-shadow: 0 0 22px rgba(78,139,122,.45), inset 0 0 22px rgba(78,139,122,.3);
   -webkit-mask-image: conic-gradient(from 0deg, #000, rgba(0,0,0,.12) 12%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.45) 82%, #000);
   mask-image: conic-gradient(from 0deg, #000, rgba(0,0,0,.12) 12%, rgba(0,0,0,.12) 62%, rgba(0,0,0,.45) 82%, #000);
   transform: rotateX(78deg) rotateZ(0); animation: orbita1 10s linear infinite; }
 .anel::after { content: ''; position: absolute; top: -6px; left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 50%; background: #E3F4EE; box-shadow: 0 0 16px 5px rgba(125,187,169,.95); }
-.c2 .anel { border-color: rgba(125,187,169,.45); transform: rotateX(76deg) rotateY(-14deg) rotateZ(0); animation: orbita2 15s linear infinite; }
+.c2 .anel { border-color: rgba(125,187,169,.45); transform: rotateX(76deg) rotateZ(0); animation: orbita2 15s linear infinite; }
 @keyframes orbita1 { to { transform: rotateX(78deg) rotateZ(360deg); } }
-@keyframes orbita2 { to { transform: rotateX(76deg) rotateY(-14deg) rotateZ(-360deg); } }
+@keyframes orbita2 { to { transform: rotateX(76deg) rotateZ(-360deg); } }
 .hero-palco figcaption { z-index: 4; }
 
 /* ---------- resultados em órbita (site.js liga .orbita-on) ---------- */

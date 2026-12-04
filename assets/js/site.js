@@ -48,6 +48,8 @@
   if (menu && mouse) {
     var pil = d.createElement('span'); pil.className = 'menu-pilula'; menu.appendChild(pil);
     var atual = menu.querySelector('[aria-current="page"]');
+    // página de um submenu (ex.: um objetivo): a pílula fica no botão "Objetivos", não no link escondido
+    if (atual && atual.closest('.sub')) atual = atual.closest('.tem-sub').querySelector('.sub-btn');
     function poe(alvo) {
       if (!alvo) { pil.style.opacity = '0'; return; }
       var r = alvo.getBoundingClientRect(), m = menu.getBoundingClientRect();
@@ -55,7 +57,10 @@
     }
     $$(':scope > li > a, :scope > li > .sub-btn', menu).forEach(function (a) { a.addEventListener('mouseenter', function () { poe(a); }); });
     menu.addEventListener('mouseleave', function () { poe(atual); });
-    requestAnimationFrame(function () { pil.style.transition = 'none'; poe(atual); requestAnimationFrame(function () { pil.style.transition = ''; }); });
+    function fixa() { pil.style.transition = 'none'; poe(atual); requestAnimationFrame(function () { pil.style.transition = ''; }); }
+    requestAnimationFrame(fixa);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fixa);
+    var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(fixa, 120); });
   }
 
   /* ---------- títulos palavra a palavra + entradas ao rolar ---------- */

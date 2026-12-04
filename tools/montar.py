@@ -185,11 +185,11 @@ def sec_etapas(selo='Método', titulo='Como a consultoria acontece', texto='Um c
         nos += (f'<g class="ciclo-no" data-i="{i}" transform="translate({cx:.1f} {cy:.1f})"><circle r="27"/>'
                 f'<text dy=".35em" text-anchor="middle">{i + 1:02d}</text></g>')
     ciclo = (f'<div class="ciclo" aria-hidden="true"><svg viewBox="0 0 400 400">'
-             f'<defs><path id="ciclo-arco" d="M 200 200 m -178 0 a 178 178 0 1 1 356 0"/></defs>'
+             f'<defs><path id="ciclo-arco" d="M 200 200 m -178 0 a 178 178 0 1 1 356 0"/><path id="ciclo-arco-b" d="M 200 200 m -186 0 a 186 186 0 0 0 372 0"/></defs>'
              f'<circle class="ciclo-base" cx="200" cy="200" r="150"/><circle class="ciclo-tracos" cx="200" cy="200" r="178"/>'
              f'<circle class="ciclo-prog" cx="200" cy="200" r="150" pathLength="100"/>'
              f'<g class="ciclo-giro"><circle class="ciclo-rastro" cx="200" cy="50" r="14"/><circle class="ciclo-ponto" cx="200" cy="50" r="6"/></g>{nos}'
-             f'<text class="ciclo-rotulo"><textPath href="#ciclo-arco" startOffset="40%" text-anchor="end">o ciclo recomeça todo mês</textPath></text><text class="ciclo-rotulo"><textPath href="#ciclo-arco" startOffset="60%" text-anchor="start">ajuste contínuo</textPath></text></svg>'
+             f'<text class="ciclo-rotulo"><textPath href="#ciclo-arco" startOffset="25%" text-anchor="middle">o ciclo</textPath></text><text class="ciclo-rotulo"><textPath href="#ciclo-arco" startOffset="75%" text-anchor="middle">recomeça</textPath></text><text class="ciclo-rotulo"><textPath href="#ciclo-arco-b" startOffset="75%" text-anchor="middle">todo mês</textPath></text><text class="ciclo-rotulo"><textPath href="#ciclo-arco-b" startOffset="25%" text-anchor="middle">ajuste contínuo</textPath></text></svg>'
              f'<div class="ciclo-centro"><span class="ciclo-n" data-ciclo-n>Etapa 1 de {n}</span><strong data-ciclo-tit>{e(et[0]["titulo"])}</strong></div></div>')
     ritmo = ''.join(f'<li><b>{e(r["quando"])}</b><span>{e(r["texto"])}</span></li>' for r in D.get('ritmo', []))
     ritmo = f'<ul class="ritmo" aria-label="Ritmo do acompanhamento">{ritmo}</ul>' if ritmo else ''
@@ -244,7 +244,7 @@ def sec_avaliacoes(tema='', titulo='Quem treina com a gente, conta'):
 
 
 def sec_formato():
-    linhas = ''.join(f'<div><dt>{e(x["rotulo"])}</dt><dd>{e(x["valor"])}</dd></div>' for x in D['formato'])
+    linhas = ''.join(f'<div style="--n:{i}"><dt><span>{i + 1:02d}</span>{e(x["rotulo"])}</dt><dd>{e(x["valor"])}</dd></div>' for i, x in enumerate(D['formato']))
     return f'<dl class="formato">{linhas}</dl>'
 
 
@@ -695,6 +695,23 @@ def p_objetivo(o):
     return pagina(cam, o['seoTitulo'], o['seoDescricao'], corpo, o['slug'], ld, img_abs(o['foto']))
 
 
+def banner_equipe():
+    """time em órbita em volta da marca, com linhas que pulsam entre eles (todos conversam entre si)"""
+    n = len(D['equipe'])
+    mem = ''.join(f'<li style="--i:{i};--n:{n}"><span class="bn-in"><span class="bn-av">{img(m["foto"], "", "120px")}</span><b>{e([w for w in m["nome"].split() if not w.endswith(".")][0])}</b><small>{e(m["area"])}</small></span></li>'
+                  for i, m in enumerate(D['equipe']))
+    return (f'<div class="banner banner-equipe" aria-hidden="true"><div class="bn-giro"><svg class="bn-rede" viewBox="0 0 400 400"><circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="95"/>'
+            f'<path d="M200 50 L350 200 L200 350 L50 200 Z M200 50 L200 350 M50 200 L350 200"/></svg>'
+            f'<ul class="bn-orbita">{mem}</ul></div><div class="bn-centro"><img src="{u("assets/img/logo.webp")}" alt="" width="793" height="392"></div></div>')
+
+
+def banner_blog(posts):
+    """capas dos últimos artigos em leque, que se revezam na frente"""
+    cards = ''.join(f'<li style="--i:{i}"><span class="bb-card"><span class="bb-foto">{img(p["foto"], "", "260px")}</span><span class="bb-txt"><small>{e(p["tema"])}</small><b>{e(p["titulo"])}</b></span></span></li>'
+                    for i, p in enumerate(posts[:3]))
+    return f'<div class="banner banner-blog" aria-hidden="true"><ul class="bb-pilha">{cards}</ul></div>'
+
+
 def p_equipe():
     cam = 'equipe/'
     mig = [('Início', ''), ('Equipe', None)]
@@ -706,8 +723,9 @@ def p_equipe():
                    f'<p class="membro-reg">{e(m["registro"])} · {e(m["cargo"])}</p><p class="lead">{e(m["bio"])}</p><ul class="lista-check">{forma}</ul></div></article>')
     corpo = f'''<section class="hero hero-interna hero-curta">
   <div class="hero-fundo" aria-hidden="true"><span class="aurora"></span><span class="grao"></span></div>
-  <div class="cont">{migalhas(mig)}<p class="selo">Quem acompanha você</p><h1 data-linhas>A equipe do Nelson Neto Team</h1>
+  <div class="cont hero-banner"><div>{migalhas(mig)}<p class="selo">Quem acompanha você</p><h1 data-linhas>A equipe do Nelson Neto Team</h1>
   <p class="lead">Personal trainer, nutricionista, médico e psicóloga com registro nos seus conselhos, trabalhando no mesmo plano. No Brasil, prescrever dieta é atividade privativa do nutricionista (Lei nº 8.234/1991): por isso treino e dieta são feitos por profissionais diferentes, que conversam entre si.</p></div>
+  {banner_equipe()}</div>
 </section>
 <section class="sec"><div class="cont perfis">{blocos}</div></section>
 {sec_avaliacoes('Atendimento e suporte', 'Como é ser acompanhado por essa equipe')}
@@ -728,8 +746,9 @@ def p_blog():
                + ''.join(f'<button type="button" class="chip" aria-pressed="false" data-tema="{e(t)}">{e(t)}</button>' for t in temas) + '</div>')
     corpo = f'''<section class="hero hero-interna hero-curta">
   <div class="hero-fundo" aria-hidden="true"><span class="aurora"></span><span class="grao"></span></div>
-  <div class="cont">{migalhas(mig)}<p class="selo">Blog</p><h1 data-linhas>Blog do Nelson Neto Team</h1>
+  <div class="cont hero-banner"><div>{migalhas(mig)}<p class="selo">Blog</p><h1 data-linhas>Blog do Nelson Neto Team</h1>
   <p class="lead">Treino, alimentação e consultoria online explicados por quem acompanha alunos todos os dias.</p></div>
+  {banner_blog(posts)}</div>
 </section>
 <section class="sec"><div class="cont">{filtros}<div class="posts">{''.join(card_post(p) for p in posts)}</div></div></section>
 {sec_cta()}'''

@@ -278,14 +278,18 @@ def card_plano(p, curto=False):
         lis += ''.join(f'<li>{CHECK}{e(x)}</li>' for x in D['planosIncluso'])
     selo = '<span class="plano-selo">Melhor valor</span>' if p['destaque'] else ''
     dp, eco = desconto(p)
+    canto = ''
+    if dp:
+        canto = (f'<span class="plano-pct" aria-label="{pct(dp)}% de desconto sobre o plano mensal">'
+                 f'<b>-{pct(dp)}<small>%</small></b><i>off</i></span>')
     if dp and p['destaque']:
-        desc = (f'<div class="plano-off" aria-label="{pct(dp)}% de desconto sobre o plano mensal"><b>-{pct(dp)}<small>%</small></b>'
-                f'<span>sobre o mensal<br><strong>economia de R$ {preco(eco)}</strong></span></div>')
+        desc = (f'<div class="plano-off"><span>Economia de</span><b>R$ {preco(eco)}</b>'
+                f'<span>sobre o plano mensal</span></div>')
     elif dp:
-        desc = f'<p class="plano-eco"><b>-{pct(dp)}%</b> sobre o mensal · economia de R$ {preco(eco)}</p>'
+        desc = f'<p class="plano-eco">Economia de <b>R$ {preco(eco)}</b> sobre o mensal</p>'
     else:
         desc = '<p class="plano-eco neutro">Valor de referência · sem desconto</p>'
-    return (f'<article class="plano{" destaque" if p["destaque"] else ""}" data-spot>{selo}<h3>{e(p["nome"])}</h3>{desc}'
+    return (f'<article class="plano{" destaque" if p["destaque"] else ""}" data-spot>{selo}{canto}<h3>{e(p["nome"])}</h3>{desc}'
             f'<p class="plano-preco"><small>{vezes}R$</small> <b>{preco(p["parcela"])}</b><small>/mês</small></p>{tot}'
             f'<ul class="plano-lista">{lis}</ul>'
             f'{btn_wa("Quero este plano", D["mensagens"]["plano"].replace("{plano}", p["nome"]), "btn btn-pri btn-bloco", "plano-" + p["id"])}</article>')
@@ -583,9 +587,9 @@ def p_inicio():
     </div>
     <figure class="hero-foto hero-palco" data-palco>
       <div class="palco" aria-hidden="true"><span class="palco-luz"></span><span class="palco-raios"></span><span class="palco-grade"></span></div>
-      <div class="orb orb-tras" aria-hidden="true"><span class="anel-caixa c2"><i class="anel"></i></span><span class="anel-caixa c1"><i class="anel"></i></span></div>
+      <div class="orb orb-tras" aria-hidden="true"><span class="anel-caixa c1"><i class="anel"></i></span></div>
       {img(i['foto'], 'Nelson Neto, personal trainer e fundador do Nelson Neto Team', '(min-width: 900px) 40vw, 90vw', 'hero-pessoa', prioridade=True)}
-      <div class="orb orb-frente" aria-hidden="true"><span class="anel-caixa c2"><i class="anel"></i></span><span class="anel-caixa c1"><i class="anel"></i></span></div>
+      <div class="orb orb-frente" aria-hidden="true"><span class="anel-caixa c1"><i class="anel"></i></span></div>
       <figcaption>{e(i['assinatura'])}</figcaption>
     </figure>
   </div>

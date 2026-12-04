@@ -216,7 +216,7 @@
   if (anima) $$('[data-metodo]').forEach(function (m) {
     var lis = $$('.etapa', m), nos = $$('.ciclo-no', m), n = lis.length;
     var giro = m.querySelector('.ciclo-giro'), prog = m.querySelector('.ciclo-prog'), tit = m.querySelector('[data-ciclo-tit]'), num = m.querySelector('[data-ciclo-n]');
-    var atual = -1, voltas = 0, DUR = 5200, timer = null, visivel = false, parado = false;
+    var atual = -1, voltas = 0, DUR = 3500, timer = null, visivel = false, parado = false;
     if (!n || !giro) return;
     m.classList.add('vivo'); m.style.setProperty('--dur', DUR + 'ms');
     function vai(i, auto) {

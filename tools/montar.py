@@ -189,7 +189,7 @@ def sec_etapas(selo='Método', titulo='Como a consultoria acontece', texto='Um c
              f'<circle class="ciclo-base" cx="200" cy="200" r="150"/><circle class="ciclo-tracos" cx="200" cy="200" r="178"/>'
              f'<circle class="ciclo-prog" cx="200" cy="200" r="150" pathLength="100"/>'
              f'<g class="ciclo-giro"><circle class="ciclo-rastro" cx="200" cy="50" r="14"/><circle class="ciclo-ponto" cx="200" cy="50" r="6"/></g>{nos}'
-             f'<text class="ciclo-rotulo"><textPath href="#ciclo-arco" startOffset="50%" text-anchor="middle">o ciclo recomeça todo mês · ajuste contínuo</textPath></text></svg>'
+             f'<text class="ciclo-rotulo"><textPath href="#ciclo-arco" startOffset="40%" text-anchor="end">o ciclo recomeça todo mês</textPath></text><text class="ciclo-rotulo"><textPath href="#ciclo-arco" startOffset="60%" text-anchor="start">ajuste contínuo</textPath></text></svg>'
              f'<div class="ciclo-centro"><span class="ciclo-n" data-ciclo-n>Etapa 1 de {n}</span><strong data-ciclo-tit>{e(et[0]["titulo"])}</strong></div></div>')
     ritmo = ''.join(f'<li><b>{e(r["quando"])}</b><span>{e(r["texto"])}</span></li>' for r in D.get('ritmo', []))
     ritmo = f'<ul class="ritmo" aria-label="Ritmo do acompanhamento">{ritmo}</ul>' if ritmo else ''

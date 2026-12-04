@@ -318,7 +318,7 @@ def sec_resultados(titulo='Inspiração, superação e muita disciplina'):
 
 def card_membro(m, nivel=3):
     forma = ''.join(f'<li>{e(x)}</li>' for x in m['formacao'])
-    return (f'<article class="membro" data-spot id="{e(m["id"])}"><div class="membro-foto">{img(m["foto"], m["nome"] + " — " + m["cargo"], "(min-width: 900px) 25vw, 50vw")}</div>'
+    return (f'<article class="membro" data-spot id="{e(m["id"])}"><div class="membro-foto">{img(m["foto"], m["nome"] + " — " + m["cargo"], "(min-width: 900px) 25vw, (min-width: 560px) 50vw, 92vw")}</div>'
             f'<div class="membro-txt"><p class="membro-reg">{e(m["registro"])}</p><h{nivel}>{e(m["nome"])}</h{nivel}><p class="membro-cargo">{e(m["cargo"])}</p>'
             f'<ul>{forma}</ul></div></article>')
 
@@ -623,7 +623,7 @@ def p_consultoria():
     comp = D['comparacao']
     tab = ('<div class="tabela-rola"><table class="comparacao"><caption class="sr">Comparação entre consultoria online, planilha ou app pronto e personal presencial</caption><thead><tr><th scope="col">Critério</th>'
            + ''.join(f'<th scope="col">{e(c)}</th>' for c in comp['colunas']) + '</tr></thead><tbody>'
-           + ''.join('<tr><th scope="row">' + e(l[0]) + '</th>' + ''.join(f'<td>{e(x)}</td>' for x in l[1:]) + '</tr>' for l in comp['linhas'])
+           + ''.join('<tr><th scope="row">' + e(l[0]) + '</th>' + ''.join(f'<td data-col="{e(c)}">{e(x)}</td>' for c, x in zip(comp['colunas'], l[1:])) + '</tr>' for l in comp['linhas'])
            + '</tbody></table></div>')
     menor = min(p['parcela'] for p in D['planos'])
     corpo = f'''<section class="hero hero-interna">
@@ -750,7 +750,7 @@ def p_blog():
   <p class="lead">Treino, alimentação e consultoria online explicados por quem acompanha alunos todos os dias.</p></div>
   {banner_blog(posts)}</div>
 </section>
-<section class="sec"><div class="cont">{filtros}<div class="posts">{''.join(card_post(p) for p in posts)}</div></div></section>
+<section class="sec" aria-labelledby="lista-artigos"><div class="cont"><h2 class="sr" id="lista-artigos">Todos os artigos</h2>{filtros}<div class="posts">{''.join(card_post(p) for p in posts)}</div></div></section>
 {sec_cta()}'''
     ld = [{'@type': 'Blog', '@id': DOM + cam + '#blog', 'name': 'Blog do ' + D['site']['nome'], 'url': DOM + cam, 'publisher': {'@id': ORG_ID},
            'blogPost': [{'@id': DOM + 'blog/' + p['slug'] + '/#artigo'} for p in posts]}, ld_migalhas(mig)]
@@ -856,6 +856,7 @@ def p_bio():
 <canvas class="fundo" aria-hidden="true"></canvas>
 <main class="bio">
   <header class="bio-cab">
+    <h1 class="sr">{e(D['site']['nome'])}: links da consultoria online</h1>
     <div class="avatar"><span class="avatar-anel" aria-hidden="true"></span><span class="avatar-foto">{img('assets/img/fotos/nelson-recorte', 'Nelson Neto, personal trainer', '300px', prioridade=True)}</span></div>
     <img class="bio-logo" src="{u('assets/img/logo.webp')}" alt="{e(D['site']['nome'])}" width="793" height="392">
     <p class="bio-tag">Consultoria online de treino e dieta</p>

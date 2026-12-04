@@ -288,7 +288,7 @@ def card_plano(p, curto=False):
     elif dp:
         desc = f'<p class="plano-eco">Economia de <b>R$ {preco(eco)}</b> sobre o mensal</p>'
     else:
-        desc = '<p class="plano-eco neutro">Valor de referência · sem desconto</p>'
+        desc = '<p class="plano-eco neutro">Ideal para conhecer o método</p>'
     return (f'<article class="plano{" destaque" if p["destaque"] else ""}" data-spot>{selo}{canto}<h3>{e(p["nome"])}</h3>{desc}'
             f'<p class="plano-preco"><small>{vezes}R$</small> <b>{preco(p["parcela"])}</b><small>/mês</small></p>{tot}'
             f'<ul class="plano-lista">{lis}</ul>'
@@ -305,7 +305,7 @@ def sec_planos(curto=False, ident='planos'):
             f'{inc}<div class="planos">{cards}</div><p class="nota">{e(D["planosObs"])}</p></div></section>')
 
 
-def sec_resultados(titulo='Inspiração, superação e muita disciplina'):
+def sec_resultados(titulo='Resultados reais de quem seguiu o plano'):
     fotos = ''.join(
         f'<li><button type="button" class="res-item" data-lightbox="{maior(r["foto"])}" aria-label="Ampliar: {e(r["alt"])}">'
         f'{img(r["foto"], r["alt"], "(min-width: 900px) 30vw, 80vw")}</button></li>' for r in D['resultados'])
@@ -371,7 +371,7 @@ def sec_simulador():
         r = ''.join(f'<label class="chip"><input type="radio" name="{nome}" value="{e(v)}"{" checked" if i == 0 else ""}><span>{e(t)}</span></label>' for i, (v, t) in enumerate(ops))
         return f'<fieldset class="sim-grupo"><legend>{e(leg)}</legend><div class="chips" data-pilula>{r}</div></fieldset>'
     return (f'<section class="sec sec-simulador" id="comecar"><div class="cont"><div class="simulador" data-spot>'
-            f'{titulo_secao("Comece por aqui", "Monte o seu primeiro contato", "Três toques e a mensagem já chega pronta no WhatsApp da equipe.")}'
+            f'{titulo_secao("Comece por aqui", "Comece em três toques", "Escolha as respostas e a mensagem já chega pronta no WhatsApp da equipe. Sem formulário, sem cadastro.")}'
             f'<form class="sim-form" data-simulador data-whatsapp="{e(D["contato"]["whatsapp"])}">'
             f'{grupo("objetivo", "1. Qual é o seu objetivo?", objs)}{grupo("local", "2. Onde você treina?", locais)}{grupo("plano", "3. Qual plano chama sua atenção?", planos)}'
             f'<p class="sim-previa" aria-live="polite" data-previa></p>'
@@ -584,7 +584,7 @@ def p_inicio():
       <h1 data-linhas><span class="h1-seo selo">{e(i['selo'])}</span> {e(i['titulo'])} <em>{e(i['destaque'])}</em></h1>
       <p class="lead">{e(i['texto'])}</p>
       <div class="acoes">{btn_wa('Falar no WhatsApp', evento='whatsapp-hero')}<a class="btn btn-sec" href="#como-funciona">Como funciona</a></div>
-      <ul class="hero-provas"><li>{CHECK}Planos a partir de R$ {min(p['parcela'] for p in D['planos'])}/mês</li><li>{CHECK}Brasil e exterior</li><li>{CHECK}Nota 5,0 no Google</li></ul>
+      <ul class="hero-provas"><li>{CHECK}Planos a partir de R$ {min(p['parcela'] for p in D['planos'])}/mês</li><li>{CHECK}+500 alunos atendidos</li><li>{CHECK}Nota 5,0 no Google</li></ul>
     </div>
     <figure class="hero-foto hero-palco" data-palco>
       <div class="palco" aria-hidden="true"><span class="palco-luz"></span><span class="palco-raios"></span><span class="palco-grade"></span></div>
@@ -602,7 +602,7 @@ def p_inicio():
              + sec_etapas()
              + sec_cta_faixa('Quer saber qual plano cabe na sua rotina?', 'Conte o seu objetivo e a sua rotina. A equipe responde e indica o melhor caminho, sem compromisso.', 'cta-meio-metodo', link=('Ver planos', '#planos'))
              + sec_resultados() + sec_avaliacoes()
-             + sec_cta_faixa('A próxima história pode ser a sua.', 'Mais de 100 alunos já avaliaram com nota 5,0. Comece com uma conversa pelo WhatsApp.', 'cta-meio-avaliacoes', botao='Quero começar agora')
+             + sec_cta_faixa('A próxima história pode ser a sua.', 'Mais de 100 alunos já deram nota 5,0 no Google. Comece com uma conversa pelo WhatsApp, sem compromisso.', 'cta-meio-avaliacoes', botao='Quero começar agora')
              + sec_equipe() +
              f'<section class="sec"><div class="cont">{titulo_secao("Planos e formato", "Como a consultoria funciona na prática", "O que você precisa saber antes de chamar a gente no WhatsApp.")}{sec_formato()}</div></section>'
              + sec_planos(curto=True) + sec_simulador() + sec_objetivos() + sec_para_quem()
@@ -643,7 +643,7 @@ def p_consultoria():
 {sec_numeros()}
 <section class="sec"><div class="cont">{titulo_secao('Por que não funcionou até agora', 'O problema nunca foi falta de esforço', 'Você já tentou academia sozinho, planilha da internet e dieta da moda. O corpo não respondeu porque nada daquilo foi feito para você.')}
 <div class="pilares quatro">{prob}</div></div></section>
-{sec_cta_faixa('Chega de plano genérico.', 'Treino e dieta feitos para você, com ajuste toda semana. Fale com a equipe e tire as suas dúvidas.', 'cta-meio-problemas', link=('Ver planos e valores', '#planos'))}
+{sec_cta_faixa('Chega de plano genérico.', 'Treino e dieta feitos para você, com check-in toda semana. Fale com a equipe e tire as suas dúvidas.', 'cta-meio-problemas', link=('Ver planos e valores', '#planos'))}
 {sec_etapas('Como funciona', 'Do primeiro contato ao resultado', 'A consultoria online do Nelson Neto Team é um acompanhamento a distância com personal trainer e nutricionista.')}
 <section class="sec"><div class="cont">{titulo_secao('Entrega', 'O que você recebe e quando', 'O ritmo do acompanhamento é o mesmo em todos os planos.')}{sec_formato()}</div></section>
 {sec_resultados('Quem segue o plano, evolui')}

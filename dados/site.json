@@ -72,7 +72,7 @@
   },
   {
    "titulo": "Acompanhamento",
-   "texto": "Direto com a equipe. Você manda o registro, tira dúvida e recebe ajuste. Sem grupo de mil pessoas, sem fila."
+   "texto": "Direto com a equipe, todos os dias. Você manda o registro, tira a dúvida e recebe o ajuste. Sem grupo de mil pessoas e sem fila."
   }
  ],
  "etapas": [
@@ -129,7 +129,7 @@
    "nome": "Plano Mensal",
    "vezes": 1,
    "parcela": 400,
-   "protocolos": "1 protocolo de treino e 1 de dieta",
+   "protocolos": "1 mês de treino e dieta feitos para você",
    "renovacao": false,
    "desconto": "",
    "destaque": false
@@ -139,7 +139,7 @@
    "nome": "Plano Trimestral",
    "vezes": 3,
    "parcela": 300,
-   "protocolos": "3 protocolos de treino e 3 de dieta",
+   "protocolos": "3 meses de acompanhamento completo",
    "renovacao": true,
    "desconto": "25% de desconto sobre o mensal",
    "destaque": false
@@ -149,7 +149,7 @@
    "nome": "Plano Semestral",
    "vezes": 6,
    "parcela": 250,
-   "protocolos": "6 protocolos de treino e 6 de dieta",
+   "protocolos": "6 meses de acompanhamento completo",
    "renovacao": true,
    "desconto": "37,5% de desconto sobre o mensal",
    "destaque": false
@@ -159,7 +159,7 @@
    "nome": "Plano Anual",
    "vezes": 12,
    "parcela": 180,
-   "protocolos": "12 protocolos de treino e 12 de dieta",
+   "protocolos": "12 meses de acompanhamento completo",
    "renovacao": true,
    "desconto": "55% de desconto sobre o mensal",
    "destaque": true
@@ -173,7 +173,7 @@
   "Check-in semanal",
   "Correção de execução por vídeo"
  ],
- "planosObs": "Pagamento por PIX ou cartão de crédito. Para quem mora fora do Brasil, também por transferência internacional via Wise. Consultas com médico e psicóloga são opcionais, com condição especial para alunos.",
+ "planosObs": "Pagamento por PIX ou cartão de crédito. Para quem mora fora do Brasil, também por transferência internacional via Wise. Consultas com médico e psicóloga são opcionais, com condição especial para alunos. Em dúvida entre dois planos? A equipe indica o melhor para o seu objetivo já na primeira conversa.",
  "equipe": [
   {
    "id": "nelson-neto",
@@ -285,8 +285,16 @@
    "r": "Funciona quando o método é estruturado e o acompanhamento é ativo. A maior parte dos nossos alunos treina em academia comum ou em casa, com plano detalhado e ajuste contínuo. Online é uma escolha estratégica: você ganha flexibilidade sem perder qualidade."
   },
   {
+   "p": "Quanto custa a consultoria?",
+   "r": "Os planos começam em R$ 180 por mês. Mensal: R$ 400. Trimestral: 3x de R$ 300. Semestral: 6x de R$ 250. Anual: 12x de R$ 180. Todos incluem treino com personal, dieta com nutricionista, suporte diário no WhatsApp, check-in semanal e correção de execução por vídeo."
+  },
+  {
    "p": "Eu treino em casa. Isso serve?",
    "r": "Serve. O treino é montado para o lugar onde você treina. Se é casa com pouco equipamento, é treino pensado para casa com pouco equipamento. Se é academia de prédio, é treino pensado para academia de prédio."
+  },
+  {
+   "p": "Sou iniciante. Consigo acompanhar?",
+   "r": "Consegue. O treino é montado a partir da sua avaliação, no seu nível, e a correção por vídeo garante que você aprende a técnica certa desde o começo. Do iniciante a quem já treina há anos, o plano parte de onde você está."
   },
   {
    "p": "A dieta vai ser chata?",
@@ -301,16 +309,16 @@
    "r": "A consultoria existe justamente para esses momentos. Viagem entra em treino adaptado. Lesão entra em readaptação com a equipe. Semana fora da curva, a gente recalibra."
   },
   {
-   "p": "Quanto custa a consultoria?",
-   "r": "Os planos começam em R$ 180 por mês. Mensal: R$ 400. Trimestral: 3x de R$ 300. Semestral: 6x de R$ 250. Anual: 12x de R$ 180. Todos incluem treino com personal, dieta com nutricionista, suporte diário no WhatsApp, check-in semanal e correção de execução por vídeo."
-  },
-  {
    "p": "Atendem em qualquer cidade? E quem mora fora do Brasil?",
    "r": "Sim. A consultoria é 100% online e atende todo o Brasil e brasileiros no exterior. Já temos alunos na Inglaterra, Irlanda, Espanha, Áustria, Estados Unidos e Canadá. O atendimento é em português."
   },
   {
    "p": "Quanto tempo até começar a ver resultado?",
    "r": "Depende do ponto de partida e da consistência. O que prometemos é processo, não data. Quem segue o plano costuma sentir diferença de disposição nas primeiras semanas; a mudança de composição corporal aparece com a consistência ao longo dos meses."
+  },
+  {
+   "p": "Como faço para começar?",
+   "r": "Chame a equipe no WhatsApp. A equipe explica os planos, tira as suas dúvidas e marca a videochamada de avaliação. Depois disso, o treino e a dieta chegam no app."
   }
  ],
  "faqConsultoria": [
@@ -368,7 +376,7 @@
     "Quem monta a dieta",
     "Nutricionista com CRN",
     "Em geral, não inclui",
-    "Não inclui: dieta é com nutricionista"
+    "Não inclui: você contrata um nutricionista à parte"
    ],
    [
     "Acompanhamento",
@@ -396,7 +404,7 @@
    ],
    [
     "Custo",
-    "A partir de R$ 180/mês",
+    "A partir de R$ 180/mês, com personal e nutricionista",
     "Baixo ou gratuito",
     "Cobrado por aula"
    ]

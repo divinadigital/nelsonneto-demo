@@ -30,11 +30,23 @@
       <b>Neste computador</b>
       <span>Salva na pasta do site e gera as páginas na hora (servidor local ligado).</span>
     </button>
+    <button class="opcao" type="button" id="op-demo" hidden>
+      <b>Testar o painel (demonstração)</b>
+      <span>Entre com o login de teste e explore tudo à vontade. Nada do que você mudar vai para o site.</span>
+    </button>
     <button class="opcao" type="button" id="op-github">
       <b>Publicar no site (GitHub)</b>
       <span>Com a chave de acesso do GitHub. As páginas são geradas e entram no ar em 1 a 2 minutos.</span>
     </button>
   </div>
+
+  <form class="cartao" id="form-demo" hidden autocomplete="off">
+    <div class="grade2">
+      <div class="campo"><label for="demo-user">Usuário</label><input id="demo-user" type="text" spellcheck="false" autocomplete="off"></div>
+      <div class="campo"><label for="demo-senha">Senha</label><input id="demo-senha" type="password" autocomplete="off"></div>
+    </div>
+    <div class="linha"><button class="btn btn-pri" type="submit">Entrar na demonstração</button><span class="status" id="st-demo" aria-live="polite"></span></div>
+  </form>
 
   <form class="cartao" id="form-github" hidden autocomplete="off">
     <div class="grade2">

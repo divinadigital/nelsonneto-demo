@@ -396,6 +396,9 @@ em { font-style: normal; color: var(--verde-cla); }
 .rodape a { text-decoration: none; color: #D4D4D4; } .rodape a:hover { color: #fff; }
 .rodape-fim { border-top: 1px solid var(--linha); margin-top: 48px; padding-top: 24px; font-size: .82rem; color: var(--cinza-2); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .rodape-fim p { margin: 0; max-width: 70ch; }
+.credito { flex-basis: 100%; }
+.credito a { color: var(--verde-cla); text-decoration: none; font-weight: 700; display: inline-block; padding: 6px 0; }
+.credito a:hover { text-decoration: underline; }
 @media (max-width: 900px) { .rodape-grade { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .rodape-grade { grid-template-columns: 1fr; } }
 

@@ -556,6 +556,7 @@ def pagina(caminho, titulo, descricao, corpo, atual='', ld=None, og_img=None, ti
   <div class="cont rodape-fim">
     <p>© {datetime.date.today().year} {e(D['site']['nome'])}. Todos os direitos reservados.</p>
     <p>Os resultados variam conforme o ponto de partida, a consistência e a adesão de cada aluno. Esta consultoria não substitui acompanhamento médico.</p>
+    <p class="credito">Site feito por <a href="https://divinadigital.github.io/divina-digital-site" target="_blank" rel="noopener">Divina Digital</a></p>
   </div>
 </footer>
 {flutuante}
@@ -866,7 +867,7 @@ def p_bio():
   </header>
   <nav class="links" aria-label="Links do {e(D['site']['nome'])}">{links}</nav>
   <section class="objs" aria-label="Objetivos"><p>Qual é o seu objetivo?</p><div>{objs}</div></section>
-  <footer class="bio-rodape"><a href="mailto:{e(c['email'])}">{e(c['email'])}</a><span>© {datetime.date.today().year} {e(D['site']['nome'])} · <a href="{e(c['instagram'])}" target="_blank" rel="noopener">Instagram</a></span></footer>
+  <footer class="bio-rodape"><a href="mailto:{e(c['email'])}">{e(c['email'])}</a><span>© {datetime.date.today().year} {e(D['site']['nome'])} · <a href="{e(c['instagram'])}" target="_blank" rel="noopener">Instagram</a></span><span>Site feito por <a href="https://divinadigital.github.io/divina-digital-site" target="_blank" rel="noopener">Divina Digital</a></span></footer>
 </main>
 </body>
 </html>
@@ -939,6 +940,8 @@ def main():
     SAIDA.mkdir()
     shutil.copytree(RAIZ / 'assets', SAIDA / 'assets')
     shutil.copytree(RAIZ / 'admin', SAIDA / 'admin')
+    if DEMO:  # login de teste do painel (usuário demo): só na versão de demonstração
+        shutil.copy(RAIZ / 'dados' / 'site.json', SAIDA / 'admin' / 'demo.json')
     gravar('', p_inicio())
     gravar('consultoria-online-treino-e-dieta/', p_consultoria())
     for o in D['objetivos']:

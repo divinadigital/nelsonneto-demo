@@ -139,8 +139,9 @@
   function entrar(m, cfg) {
     modo = m; original = clone(cfg); dados = clone(cfg);
     $('entrada').hidden = true; $('painel').hidden = false; $('sair').hidden = m === 'local';
-    $('modo').textContent = m === 'github' ? 'Publicando em ' + repo : 'Salvando neste computador'; $('modo').dataset.m = m; $('modo').hidden = false;
-    $('salvar').textContent = m === 'github' ? 'Publicar' : 'Salvar';
+    $('modo').textContent = m === 'github' ? 'Publicando em ' + repo : m === 'demo' ? 'Demonstração: nada vai para o site' : 'Salvando neste computador'; $('modo').dataset.m = m; $('modo').hidden = false;
+    $('salvar').textContent = m === 'local' ? 'Salvar' : 'Publicar';
+    if (m === 'demo') $('sair').hidden = false;
     montarLateral(); abrirSecao(secaoAtual); marcarSujo(false);
   }
 
@@ -148,7 +149,17 @@
     fetch('../api/dados', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { entrar('local', j); })
       .catch(function () { toast('Servidor local não respondeu', 'Ligue com: python server.py 5550'); });
   });
-  $('op-github').addEventListener('click', function () { $('form-github').hidden = false; $('token').focus(); });
+  /* demonstração: só existe na versão de teste (demo.json é gerado com --demo); não grava nada em lugar nenhum */
+  fetch('demo.json', { method: 'HEAD', cache: 'no-store' }).then(function (r) { if (r.ok) { $('op-demo').hidden = false; $('op-demo').classList.add('sugerida'); } }).catch(function () {});
+  $('op-demo').addEventListener('click', function () { $('form-github').hidden = true; $('form-demo').hidden = false; $('demo-user').focus(); });
+  $('form-demo').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('demo-user').value.trim().toLowerCase() !== 'demo' || $('demo-senha').value !== 'nelson2026') return status('st-demo', 'Usuário ou senha incorretos.', 'ruim');
+    status('st-demo', 'Abrindo…', 'ocupado');
+    fetch('demo.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { entrar('demo', j); })
+      .catch(function () { status('st-demo', 'Não deu para carregar os dados de teste.', 'ruim'); });
+  });
+  $('op-github').addEventListener('click', function () { $('form-demo').hidden = true; $('form-github').hidden = false; $('token').focus(); });
   $('form-github').addEventListener('submit', function (e) {
     e.preventDefault();
     token = $('token').value.trim(); repo = $('repo').value.trim();
@@ -290,6 +301,7 @@
     return reduzir(arq).then(function (dataUrl) {
       var ext = /webp/.test(dataUrl.slice(0, 20)) ? 'webp' : 'jpg';
       var nome = slug(arq.name.replace(/\.[^.]+$/, '')) || 'foto';
+      if (modo === 'demo') return dataUrl;
       if (modo === 'local') {
         return fetch('../api/foto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: nome + '.' + ext, dados: dataUrl }) })
           .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.erro || 'Falha'); return j.caminho; });
@@ -402,16 +414,18 @@
   $('salvar').addEventListener('click', function () {
     var c = limpar(dados), m = validar(c);
     if (m) { status('st-salvar', m, 'ruim'); return; }
-    var bt = $('salvar'); bt.disabled = true; status('st-salvar', modo === 'github' ? 'Publicando…' : 'Salvando e gerando as páginas…', 'ocupado');
+    var bt = $('salvar'); bt.disabled = true; status('st-salvar', modo === 'local' ? 'Salvando e gerando as páginas…' : 'Publicando…', 'ocupado');
     var texto = JSON.stringify(c, null, 2) + '\n', p;
-    if (modo === 'local') {
+    if (modo === 'demo') {
+      p = new Promise(function (ok) { setTimeout(function () { ok('Demonstração: tudo certo, mas nada foi publicado. No painel de verdade, o site atualiza em 1 a 2 minutos.'); }, 700); });
+    } else if (modo === 'local') {
       p = fetch('../api/dados', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: texto })
         .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.erro || 'Falha ao salvar'); return 'Salvo. As páginas foram geradas de novo.'; });
     } else {
       p = api('/contents/dados/site.json', { method: 'PUT', body: { message: 'Painel: atualiza o conteúdo do site', content: b64e(texto), sha: sha, branch: 'main' } })
         .then(function (r) { sha = r.content.sha; return 'Publicado! O site atualiza em 1 a 2 minutos.'; });
     }
-    p.then(function (msg) { original = clone(c); dados = clone(c); marcarSujo(false); status('st-salvar', msg, 'ok'); $('rodape-salvar').classList.add('mostra'); toast(modo === 'github' ? 'Publicado' : 'Salvo', msg); abrirSecao(secaoAtual); setTimeout(function () { if (!sujo) $('rodape-salvar').classList.remove('mostra'); }, 6000); })
+    p.then(function (msg) { original = clone(c); dados = clone(c); marcarSujo(false); status('st-salvar', msg, 'ok'); $('rodape-salvar').classList.add('mostra'); toast(modo === 'github' ? 'Publicado' : modo === 'demo' ? 'Simulação concluída' : 'Salvo', msg); abrirSecao(secaoAtual); setTimeout(function () { if (!sujo) $('rodape-salvar').classList.remove('mostra'); }, 6000); })
       .catch(function (e) { status('st-salvar', e.status ? erroTxt(e) : (e.message || 'Erro ao salvar'), 'ruim'); })
       .then(function () { bt.disabled = false; });
   });

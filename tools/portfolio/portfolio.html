@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Novo site Nelson Neto Team · o que mudou e por quê</title>
+<style>
+@font-face { font-family: 'Posterama'; src: url(../../assets/fonts/posterama-2001-700.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'DM Sans'; src: url(../../assets/fonts/dm-sans-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'DM Sans'; src: url(../../assets/fonts/dm-sans-700.woff2) format('woff2'); font-weight: 700; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 10.5pt/1.55 'DM Sans', sans-serif; color: #E8E8E8; background: #0D0D0D; }
+.pg { width: 210mm; height: 297mm; padding: 18mm 16mm 16mm; position: relative; overflow: hidden; page-break-after: always; background: #0D0D0D; }
+.pg:last-child { page-break-after: auto; }
+.pg::after { content: attr(data-n); position: absolute; right: 16mm; bottom: 9mm; font: 700 7pt 'Posterama'; letter-spacing: .2em; color: #555; }
+.pg::before { content: 'NELSON NETO TEAM · NOVO SITE'; position: absolute; left: 16mm; bottom: 9mm; font: 700 7pt 'Posterama'; letter-spacing: .2em; color: #555; }
+h1, h2, h3 { font-family: 'Posterama', sans-serif; text-transform: uppercase; margin: 0 0 .4em; line-height: 1.05; }
+h1 { font-size: 34pt; } h2 { font-size: 19pt; margin-bottom: 8mm; } h3 { font-size: 10.5pt; letter-spacing: .04em; margin-bottom: .5em; }
+em { font-style: normal; color: #7DBBA9; }
+.selo { font: 700 7.5pt 'Posterama'; letter-spacing: .2em; text-transform: uppercase; color: #7DBBA9; margin: 0 0 4mm; display: flex; align-items: center; gap: 3mm; }
+.selo::before { content: ''; width: 8mm; height: 1.5px; background: currentColor; }
+p { margin: 0 0 3mm; }
+.lead { font-size: 12pt; color: #CFCFCF; max-width: 150mm; }
+img.shot { width: 100%; display: block; border-radius: 3mm; border: 1px solid rgba(255,255,255,.12); }
+.cap { font-size: 8pt; color: #8A8A8A; margin-top: 1.5mm; }
+.capa { padding: 0; display: flex; flex-direction: column; }
+.capa-topo { padding: 22mm 16mm 0; background: radial-gradient(120mm 90mm at 85% 0, rgba(78,139,122,.45), transparent 70%); }
+.capa-topo img.logo { width: 52mm; margin-bottom: 18mm; }
+.capa .shot { margin: 12mm 16mm 0; width: auto; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.grade3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.cartao { background: #161616; border: 1px solid rgba(255,255,255,.09); border-radius: 3mm; padding: 4mm; }
+.cartao p { color: #BDBDBD; font-size: 8.8pt; line-height: 1.45; margin: 0; }
+.num { font: 700 20pt/1 'Posterama'; color: #fff; display: block; margin-bottom: 2mm; }
+.num small { display: block; font-size: 8pt; letter-spacing: .1em; color: #7DBBA9; margin-top: 2mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.4; }
+th, td { text-align: left; padding: 2mm 3mm; border-bottom: 1px solid rgba(255,255,255,.09); vertical-align: top; }
+thead th { font: 700 7pt 'Posterama'; letter-spacing: .14em; text-transform: uppercase; color: #8A8A8A; }
+td:nth-child(2) { color: #A3A3A3; } td:nth-child(3) { color: #fff; background: rgba(78,139,122,.12); }
+tbody th { color: #fff; width: 38mm; }
+.rot { font: 700 7pt 'Posterama'; letter-spacing: .16em; text-transform: uppercase; display: inline-block; padding: 1.2mm 2.5mm; border-radius: 99px; margin-bottom: 2mm; }
+.rot.antes { background: rgba(196,107,107,.18); color: #E3A0A0; } .rot.depois { background: rgba(78,139,122,.25); color: #9FD3C3; }
+ul.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 2.4mm; }
+ul.lista li { padding-left: 5mm; position: relative; color: #D4D4D4; }
+ul.lista li::before { content: ''; position: absolute; left: 0; top: 2.1mm; width: 2mm; height: 2mm; border-radius: 50%; background: #4E8B7A; }
+ul.lista b { color: #fff; }
+.impacto { margin-top: 3mm; padding: 3mm 4mm; border-left: 2px solid #4E8B7A; background: rgba(78,139,122,.1); border-radius: 0 2mm 2mm 0; font-size: 9.3pt; color: #D9EDE6; }
+.impacto b { color: #fff; }
+.bloco { margin-bottom: 7mm; }
+.lado { display: grid; grid-template-columns: 1.1fr .9fr; gap: 6mm; align-items: start; }
+.cel { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.cel img.shot { height: 120mm; object-fit: cover; object-position: top; }
+.check li::before { background: none; border: 1.5px solid #7DBBA9; border-radius: 1mm; width: 2.6mm; height: 2.6mm; top: 1.6mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. capa -->
+<section class="pg capa" data-n="01">
+  <div class="capa-topo">
+    <img class="logo" src="../../assets/img/logo.png" alt="Nelson Neto Team">
+    <p class="selo">Portfólio do projeto · dezembro de 2026</p>
+    <h1>O novo site do<br><em>Nelson Neto Team</em></h1>
+    <p class="lead">O que encontramos no site antigo, o que mudou e como cada mudança ajuda o Nelson a ser encontrado no Google, passar mais confiança e transformar visita em conversa no WhatsApp.</p>
+  </div>
+  <img class="shot" src="prints/novo-pc.png" alt="">
+</section>
+
+<!-- 2. resumo -->
+<section class="pg" data-n="02">
+  <p class="selo">Resumo em números</p>
+  <h2>Antes e depois, medido</h2>
+  <div class="grade3" style="margin-bottom:5mm">
+    <div class="cartao"><span class="num">2 → 12 <small>páginas</small></span><p>Endereços que o Google pode mostrar. Antes eram a inicial e a consultoria; agora há uma página por objetivo, equipe, blog e artigos.</p></div>
+    <div class="cartao"><span class="num">490 → 85 <small>KB</small></span><p>Tamanho do código da página inicial (18 KB compactado). Página mais leve abre mais rápido no 4G, e velocidade conta para o Google.</p></div>
+    <div class="cartao"><span class="num">55 → 39 <small>arquivos</small></span><p>Pedidos ao abrir a inicial no computador (3,8 MB → 1,9 MB), mesmo com a abertura animada e mais fotos.</p></div>
+    <div class="cartao"><span class="num">0 → 36 <small>avaliações</small></span><p>O perfil no Google tem nota 5,0 com 112 avaliações, mas o site não mostrava nenhuma. Agora 36 delas aparecem, com filtros por assunto.</p></div>
+    <div class="cartao"><span class="num">1 → 7 <small>páginas de erro</small></span><p>A página "não encontrada" era a genérica da hospedagem, em inglês. Agora são páginas da marca, que levam de volta à consultoria.</p></div>
+    <div class="cartao"><span class="num">0 → 1 <small>painel</small></span><p>Textos, preços, perguntas, avaliações e artigos passam a ser editados num painel, sem mexer em código.</p></div>
+  </div>
+  <table>
+    <thead><tr><th>Ponto</th><th>Site antigo</th><th>Site novo</th></tr></thead>
+    <tbody>
+      <tr><th>Preços</th><td>Duas páginas com valores diferentes para os mesmos planos</td><td>Um só valor (o mais alto): Mensal R$ 400 · Trimestral 3x R$ 300 · Semestral 6x R$ 250 · Anual 12x R$ 180, com desconto e economia calculados</td></tr>
+      <tr><th>Dados para o Google</th><td>Sem marcação estruturada útil</td><td>Empresa, serviço com os 4 planos, equipe com CREF/CRN/CRM/CRP, perguntas, migalhas e artigos (schema.org)</td></tr>
+      <tr><th>Busca por objetivo</th><td>Nenhuma página específica</td><td>Emagrecimento, hipertrofia, treino em casa e brasileiros no exterior</td></tr>
+      <tr><th>Conteúdo</th><td>Sem blog</td><td>Blog com 4 artigos, filtro por tema, RSS e índice para buscas com IA (llms.txt)</td></tr>
+      <tr><th>Chamadas para o WhatsApp</th><td>Botões no topo e no fim</td><td>Topo, meio e fim de cada página, botão por plano, mensagem pronta por objetivo e montador de mensagem</td></tr>
+      <tr><th>Instagram</th><td>Link direto para o site</td><td>Página de links própria (/bio/), com cliques medidos como "instagram / bio"</td></tr>
+      <tr><th>Medição</th><td>Google Tag Manager e Clarity</td><td>Os mesmos códigos, carregados depois da página (não atrasam a abertura) e com eventos de clique por botão</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 3. visual -->
+<section class="pg" data-n="03">
+  <p class="selo">A cara da marca, mais bem acabada</p>
+  <h2>Mesma identidade, outra presença</h2>
+  <div class="grade2 bloco">
+    <div><span class="rot antes">Antes</span><img class="shot" src="prints/antigo-pc.png" alt=""></div>
+    <div><span class="rot depois">Depois</span><img class="shot" src="prints/novo-pc.png" alt=""></div>
+  </div>
+  <p class="lead">Mantivemos o preto, o verde, a fonte Posterama e o título "A consultoria à prova de desculpa". O que mudou foi o acabamento:</p>
+  <ul class="lista">
+    <li><b>Abertura cinematográfica:</b> a logo se monta peça por peça (anilhas, traços, letras e o N verde por último), voa para o topo e a página é revelada. Roda uma vez por visita, pode ser pulada e não aparece para o robô do Google.</li>
+    <li><b>Nelson em destaque:</b> a foto foi recortada do fundo cinza e colocada sobre um palco verde com luz girando e anéis em órbita que passam por trás e pela frente dele.</li>
+    <li><b>Menu centralizado</b>, com marcador que desliza entre os itens, e botão do WhatsApp sempre à mão.</li>
+  </ul>
+  <div style="margin-top:5mm"><img class="shot" src="prints/novo-abertura.png" alt="" style="height:78mm;object-fit:cover"><p class="cap">Quatro momentos da abertura: anilhas entrando, letras, N verde e a logo completa antes de ir para o topo.</p></div>
+</section>
+
+<!-- 4. google -->
+<section class="pg" data-n="04">
+  <p class="selo">Para ser encontrado</p>
+  <h2>O que muda no Google</h2>
+  <div class="lado bloco">
+    <div>
+      <ul class="lista">
+        <li><b>Uma página para cada busca.</b> Quem procura "consultoria online emagrecimento" ou "personal online para quem mora fora" cai numa página feita para isso, com título, texto e perguntas próprios.</li>
+        <li><b>Todo o texto no código da página.</b> O Google lê tudo sem precisar rodar nada; títulos com 30–60 letras e descrições com 70–160, conferidos pelo painel.</li>
+        <li><b>Equipe com registro profissional</b> (CREF, CRN, CRM, CRP) marcada para o Google: em saúde, ele valoriza quem mostra quem é o responsável.</li>
+        <li><b>Perguntas frequentes marcadas</b>, mapa do site com datas, endereço canônico e imagem de compartilhamento.</li>
+        <li><b>Blog</b> respondendo dúvidas reais ("quanto custa um personal online?", "treino em casa com pouco equipamento"), que trazem visitas que ainda não conhecem o Nelson.</li>
+        <li><b>Páginas de erro próprias</b>: um link quebrado não perde a visita, leva de volta à consultoria.</li>
+        <li><b>Mesmo endereço da página de consultoria</b> do site antigo, para não perder o que já estava indexado.</li>
+      </ul>
+      <div class="impacto"><b>Impacto:</b> mais portas de entrada no Google, cada uma falando a língua de quem buscou. Mais visitas de quem já procura exatamente o serviço.</div>
+    </div>
+    <div>
+      <img class="shot" src="prints/novo-objetivo.png" alt=""><p class="cap">Página de objetivo (hipertrofia).</p>
+      <img class="shot" src="prints/novo-404.png" alt="" style="margin-top:4mm"><p class="cap">Erro 404 da marca, no lugar da página genérica em inglês.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. confiança -->
+<section class="pg" data-n="05">
+  <p class="selo">Para passar confiança</p>
+  <h2>Prova social que a pessoa escolhe</h2>
+  <div class="bloco"><img class="shot" src="prints/novo-avaliacoes-filtro.png" alt=""><p class="cap">Avaliações reais do Google. Ao tocar em "Emagrecimento", ficam só as avaliações sobre isso, com as palavras destacadas.</p></div>
+  <ul class="lista">
+    <li><b>Avaliações reais do Google no site</b>, com nome e data, filtráveis por assunto: emagrecimento, ganho de massa, fisiculturismo, dieta sem passar fome, rotina corrida, resultado rápido e atendimento. Nas páginas de objetivo, o filtro já abre no assunto certo.</li>
+    <li><b>Resultados em órbita:</b> as fotos de antes e depois giram devagar, param quando o mouse passa e giram no arraste; tocar amplia.</li>
+    <li><b>Método explicado como ciclo:</b> um anel com as quatro etapas e um ponto que percorre o caminho, mostrando que avaliação, plano, acompanhamento e reavaliação se repetem todo mês. Abaixo, o ritmo: no início, todo dia, toda semana, todo mês.</li>
+  </ul>
+  <div class="impacto"><b>Impacto:</b> o visitante encontra alguém com o mesmo objetivo dele dizendo que funcionou. Isso responde a principal dúvida antes da conversa ("isso serve para mim?").</div>
+</section>
+
+<!-- 6. venda -->
+<section class="pg" data-n="06">
+  <p class="selo">Para vender</p>
+  <h2>Do interesse à conversa</h2>
+  <div class="bloco"><img class="shot" src="prints/novo-planos.png" alt=""></div>
+  <div class="grade2">
+    <ul class="lista">
+      <li><b>Desconto em destaque:</b> o plano anual mostra "-55%" grande ao lado do selo "Melhor valor" e a economia de R$ 2.640 no ano. Os outros mostram -25% e -37,5% sobre o mensal. Tudo calculado sozinho se o preço mudar.</li>
+      <li><b>Chamadas no meio da página</b> (depois do método, das avaliações e da lista "para quem é"), para quem já se convenceu não ter que rolar até o fim.</li>
+      <li><b>Mensagem pronta</b> em cada botão: o WhatsApp já chega dizendo o plano ou o objetivo.</li>
+    </ul>
+    <ul class="lista">
+      <li><b>Montador de mensagem:</b> três toques (objetivo, onde treina, plano) e a conversa começa com tudo que a equipe precisa saber.</li>
+      <li><b>"Não é a melhor escolha se…"</b> aparece torto e riscado de propósito: filtra quem procura milagre e reforça que é método.</li>
+      <li><b>Botão flutuante do WhatsApp</b> com um pulso discreto a cada poucos segundos.</li>
+    </ul>
+  </div>
+  <div class="impacto"><b>Impacto:</b> menos cliques até a conversa e conversas que já chegam qualificadas. O plano anual, que é o melhor para o aluno e para a previsibilidade do caixa, fica visualmente como a escolha óbvia.</div>
+</section>
+
+<!-- 7. celular e bio -->
+<section class="pg" data-n="07">
+  <p class="selo">Onde o aluno está: no celular e no Instagram</p>
+  <h2>Celular e link da bio</h2>
+  <div class="grade3 bloco">
+    <div><span class="rot antes">Antes · celular</span><img class="shot" src="prints/antigo-cel.png" alt="" style="height:118mm;object-fit:cover;object-position:top"></div>
+    <div><span class="rot depois">Depois · celular</span><img class="shot" src="prints/novo-cel.png" alt="" style="height:118mm;object-fit:cover;object-position:top"></div>
+    <div><span class="rot depois">Link da bio</span><img class="shot" src="prints/novo-bio.png" alt="" style="height:118mm;object-fit:cover;object-position:top"></div>
+  </div>
+  <ul class="lista">
+    <li><b>Página de links para o Instagram</b> (nelsonnetoteam.com.br/bio): WhatsApp em destaque, planos, avaliações, método, equipe, blog e YouTube. Mostra "equipe atendendo agora" no horário comercial. Cada clique chega na medição como vindo do Instagram.</li>
+    <li><b>Celular primeiro:</b> textos, botões e o método em ciclo foram ajustados para tela pequena; nada sai para os lados.</li>
+  </ul>
+  <div class="impacto"><b>Impacto:</b> o seguidor do Instagram vai direto para a ação (conversar, ver preço, ver resultado) e o Nelson passa a saber quantos clientes vêm de lá.</div>
+</section>
+
+<!-- 8. impacto -->
+<section class="pg" data-n="08">
+  <p class="selo">Em resumo</p>
+  <h2>O que isso muda na prática</h2>
+  <div class="grade2 bloco">
+    <div class="cartao">
+      <h3>Para o Nelson</h3>
+      <ul class="lista">
+        <li>Mais chances de aparecer no Google para buscas de quem já quer contratar.</li>
+        <li>Conversas no WhatsApp que chegam com objetivo e plano escritos.</li>
+        <li>Preço único e claro: acaba a dúvida entre duas tabelas diferentes.</li>
+        <li>Plano anual vendido pelo próprio site, com o desconto à vista.</li>
+        <li>Painel para trocar preço, texto, avaliação e artigo sem depender de programador.</li>
+        <li>Medição por botão e por origem (Google, Instagram).</li>
+        <li>Marca com acabamento de nível alto, coerente com o preço cobrado.</li>
+      </ul>
+    </div>
+    <div class="cartao">
+      <h3>Para o aluno</h3>
+      <ul class="lista">
+        <li>Entende em segundos como funciona, quanto custa e quem acompanha.</li>
+        <li>Vê avaliações reais de quem tinha o mesmo objetivo.</li>
+        <li>Sabe quanto economiza em cada plano.</li>
+        <li>Começa a conversa com três toques, sem formulário.</li>
+        <li>Site rápido no celular, mesmo com internet fraca.</li>
+        <li>Conteúdo gratuito no blog para tirar dúvidas antes de contratar.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="selo">O que falta para ir ao ar</p>
+  <ul class="lista check">
+    <li>Aprovar a demonstração: divinadigital.github.io/nelsonneto-demo (e o link da bio em /bio/).</li>
+    <li>Revisar os 4 artigos do blog com o Nelson e a Ana Laura (nutrição).</li>
+    <li>Confirmar se o atendimento presencial em Palhoça entra no site (o perfil no Google diz "On Line e Presencial").</li>
+    <li>Confirmar a licença da fonte Posterama para uso no site (já era usada no site antigo).</li>
+    <li>Enviar fotos novas da equipe e de alunos (com autorização) para reforçar as páginas.</li>
+    <li>Publicar na Hostinger, enviar o mapa do site ao Google Search Console e trocar o link da bio no Instagram.</li>
+  </ul>
+</section>
+
+</body>
+</html>

@@ -17,6 +17,8 @@ DOM = D['site']['dominio'].rstrip('/') + '/'
 HOJE = datetime.date.today().isoformat()
 VERSAO = datetime.datetime.now().strftime('%Y%m%d%H%M')
 ORG_ID = DOM + '#organizacao'
+_ab = RAIZ / 'assets' / 'img' / 'abertura.json'
+ABERTURA = html.escape(_ab.read_text(encoding='utf-8').strip(), quote=True) if _ab.exists() else '{}'
 
 
 def e(s):
@@ -161,22 +163,107 @@ def sec_numeros():
 
 
 def sec_paises():
+    # cada metade do trilho repete a lista até passar da largura de uma tela grande: o laço nunca mostra buraco
     p = ''.join(f'<span>{e(x)}</span><i aria-hidden="true">•</i>' for x in D['paises'])
-    return (f'<div class="faixa-paises" aria-label="Países com alunos: {e(", ".join(D["paises"]))}">'
-            f'<div class="faixa-trilho" aria-hidden="true"><div>{p}</div><div>{p}</div></div></div>')
+    vezes = max(2, -(-2600 // max(1, sum(len(x) * 17 + 70 for x in D['paises']))))
+    metade = p * vezes
+    return (f'<div class="faixa-paises" role="img" aria-label="Países com alunos: {e(", ".join(D["paises"]))}">'
+            f'<div class="faixa-trilho" aria-hidden="true"><div>{metade}</div><div>{metade}</div></div></div>')
 
 
-def sec_etapas(selo='Método', titulo='Como a consultoria acontece', texto='Quatro etapas. Sem mistério, sem promessa de transformação em 30 dias.'):
+def sec_etapas(selo='Método', titulo='Como a consultoria acontece', texto='Um ciclo de quatro etapas que se repete todo mês. Sem mistério, sem promessa de transformação em 30 dias.'):
+    et = D['etapas']; n = len(et)
     itens = ''.join(
-        f'<li class="etapa"><span class="etapa-n" aria-hidden="true">{i:02d}</span><div><h3>{e(x["titulo"])}</h3><p>{e(x["texto"])}</p></div></li>'
-        for i, x in enumerate(D['etapas'], 1))
-    return (f'<section class="sec" id="como-funciona"><div class="cont">{titulo_secao(selo, titulo, texto)}'
-            f'<ol class="etapas" data-linha>{itens}</ol></div></section>')
+        f'<li class="etapa" data-i="{i}"><span class="etapa-n" aria-hidden="true">{i + 1:02d}</span><div><h3>{e(x["titulo"])}</h3><p>{e(x["texto"])}</p></div></li>'
+        for i, x in enumerate(et))
+    # diagrama: anel com uma estação por etapa; o ponto percorre o anel e a etapa ativa acende (site.js)
+    import math
+    nos = ''
+    for i, x in enumerate(et):
+        ang = -math.pi / 2 + i * 2 * math.pi / n
+        cx, cy = 200 + 150 * math.cos(ang), 200 + 150 * math.sin(ang)
+        nos += (f'<g class="ciclo-no" data-i="{i}" transform="translate({cx:.1f} {cy:.1f})"><circle r="27"/>'
+                f'<text dy=".35em" text-anchor="middle">{i + 1:02d}</text></g>')
+    ciclo = (f'<div class="ciclo" aria-hidden="true"><svg viewBox="0 0 400 400">'
+             f'<defs><path id="ciclo-arco" d="M 200 200 m -178 0 a 178 178 0 1 1 356 0"/></defs>'
+             f'<circle class="ciclo-base" cx="200" cy="200" r="150"/><circle class="ciclo-tracos" cx="200" cy="200" r="178"/>'
+             f'<circle class="ciclo-prog" cx="200" cy="200" r="150" pathLength="100"/>'
+             f'<g class="ciclo-giro"><circle class="ciclo-rastro" cx="200" cy="50" r="14"/><circle class="ciclo-ponto" cx="200" cy="50" r="6"/></g>{nos}'
+             f'<text class="ciclo-rotulo"><textPath href="#ciclo-arco" startOffset="50%" text-anchor="middle">o ciclo recomeça todo mês · ajuste contínuo</textPath></text></svg>'
+             f'<div class="ciclo-centro"><span class="ciclo-n" data-ciclo-n>Etapa 1 de {n}</span><strong data-ciclo-tit>{e(et[0]["titulo"])}</strong></div></div>')
+    ritmo = ''.join(f'<li><b>{e(r["quando"])}</b><span>{e(r["texto"])}</span></li>' for r in D.get('ritmo', []))
+    ritmo = f'<ul class="ritmo" aria-label="Ritmo do acompanhamento">{ritmo}</ul>' if ritmo else ''
+    return (f'<section class="sec sec-metodo" id="como-funciona"><div class="cont">{titulo_secao(selo, titulo, texto)}'
+            f'<div class="metodo" data-metodo>{ciclo}<ol class="etapas">{itens}</ol></div>{ritmo}</div></section>')
+
+
+def sec_cta_faixa(titulo, texto, evento, msg=None, botao='Falar no WhatsApp', link=None):
+    """faixa curta de chamada no meio da página (para fechar negócio sem esperar o fim)"""
+    sec = f'<a class="btn btn-sec" href="{e(link[1])}">{e(link[0])}</a>' if link else ''
+    return (f'<section class="cta-faixa"><div class="cont"><div class="cta-faixa-in" data-spot>'
+            f'<div class="cta-faixa-txt"><p class="cta-faixa-tit">{e(titulo)}</p><p>{e(texto)}</p></div>'
+            f'<div class="cta-faixa-acoes">{btn_wa(botao, msg, evento=evento)}{sec}</div></div></div></section>')
+
+
+def sec_avaliacoes(tema='', titulo='Quem treina com a gente, conta'):
+    """avaliações reais do Google, com filtros por assunto (palavras-chave) — sem dados estruturados de nota (o Google não aceita autoavaliação)"""
+    A = D.get('avaliacoes') or {}
+    lista = A.get('lista') or []
+    if not lista:
+        return ''
+    temas = []
+    for t in A.get('temas', []):
+        try:
+            rx = re.compile(t['palavras'], re.I)
+        except re.error:
+            continue
+        qtd = sum(1 for r in lista if rx.search(r['texto']))
+        if qtd >= 2:
+            temas.append((t, rx, qtd))
+    cards = ''
+    for r in lista:
+        ts = ' '.join(str(j) for j, (t, rx, q) in enumerate(temas) if rx.search(r['texto']))
+        ini = (r['nome'][:1] or '?').upper()
+        cards += (f'<article class="aval" data-temas="{ts}"><header><span class="aval-ini" aria-hidden="true">{e(ini)}</span>'
+                  f'<div><b>{e(r["nome"])}</b><small>Avaliação no Google · {e(r["quando"])}</small></div>'
+                  f'<span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span></header><p>{e(r["texto"])}</p></article>')
+    ini_idx = next((str(j) for j, (t, rx, q) in enumerate(temas) if t['nome'] == tema), '')
+    chips = (f'<button type="button" class="chip" aria-pressed="{"false" if ini_idx else "true"}" data-tema="">Todas <small>{len(lista)}</small></button>'
+             + ''.join(f'<button type="button" class="chip" aria-pressed="{"true" if str(j) == ini_idx else "false"}" data-tema="{j}" data-palavras="{e(t["palavras"])}">{e(t["nome"])} <small>{q}</small></button>'
+                       for j, (t, rx, q) in enumerate(temas)))
+    link = A.get('link') or D['contato']['avaliacoesGoogle']
+    return (f'<section class="sec sec-aval" id="avaliacoes"><div class="cont">'
+            f'<div class="aval-topo">{titulo_secao("Avaliações reais no Google", titulo, "Toque no assunto que importa para você e veja o que os alunos falam sobre ele.")}'
+            f'<a class="aval-nota" href="{e(link)}" target="_blank" rel="noopener" data-evento="avaliacoes-google"><b>{e(A.get("nota", "5,0"))}</b>'
+            f'<span><span class="estrelas" aria-hidden="true">★★★★★</span><small>{e(A.get("total", ""))} avaliações no Google</small><span class="link-seta">Ver no Google {SETA}</span></span></a></div>'
+            f'<div class="chips aval-filtros" role="group" aria-label="Filtrar avaliações por assunto" data-aval-filtro>{chips}</div>'
+            f'<p class="aval-conta" aria-live="polite" data-aval-conta></p>'
+            f'<div class="avals" data-avaliacoes data-inicial="{ini_idx}">{cards}</div>'
+            f'<p class="aval-mais"><button type="button" class="btn btn-sec" data-aval-mais>Ver mais avaliações</button></p>'
+            f'<p class="nota">Textos copiados das avaliações públicas do perfil no Google, sem edição de conteúdo. Alguns foram resumidos no fim.</p></div></section>')
 
 
 def sec_formato():
     linhas = ''.join(f'<div><dt>{e(x["rotulo"])}</dt><dd>{e(x["valor"])}</dd></div>' for x in D['formato'])
     return f'<dl class="formato">{linhas}</dl>'
+
+
+def mensal():
+    """valor de referência: o plano de 1 parcela (ou o maior valor mensal)"""
+    um = [p['parcela'] for p in D['planos'] if p['vezes'] == 1]
+    return (um or [max(p['parcela'] for p in D['planos'])])[0]
+
+
+def desconto(p):
+    """(% de desconto em relação ao mensal, economia total em R$) calculados sozinhos"""
+    m = mensal()
+    if not m or p['parcela'] >= m:
+        return 0, 0
+    return round((1 - p['parcela'] / m) * 100, 1), (m - p['parcela']) * p['vezes']
+
+
+def pct(v):
+    return f'{v:g}'.replace('.', ',')
 
 
 def card_plano(p, curto=False):
@@ -186,13 +273,19 @@ def card_plano(p, curto=False):
     inc = [p['protocolos']]
     if p['renovacao']:
         inc.append('Treino e dieta renovados a cada 30 dias')
-    if p['desconto']:
-        inc.append(p['desconto'])
     lis = ''.join(f'<li>{CHECK}{e(x)}</li>' for x in inc)
     if not curto:
         lis += ''.join(f'<li>{CHECK}{e(x)}</li>' for x in D['planosIncluso'])
     selo = '<span class="plano-selo">Melhor valor</span>' if p['destaque'] else ''
-    return (f'<article class="plano{" destaque" if p["destaque"] else ""}" data-spot>{selo}<h3>{e(p["nome"])}</h3>'
+    dp, eco = desconto(p)
+    if dp and p['destaque']:
+        desc = (f'<div class="plano-off" aria-label="{pct(dp)}% de desconto sobre o plano mensal"><b>-{pct(dp)}<small>%</small></b>'
+                f'<span>sobre o mensal<br><strong>economia de R$ {preco(eco)}</strong></span></div>')
+    elif dp:
+        desc = f'<p class="plano-eco"><b>-{pct(dp)}%</b> sobre o mensal · economia de R$ {preco(eco)}</p>'
+    else:
+        desc = '<p class="plano-eco neutro">Valor de referência · sem desconto</p>'
+    return (f'<article class="plano{" destaque" if p["destaque"] else ""}" data-spot>{selo}<h3>{e(p["nome"])}</h3>{desc}'
             f'<p class="plano-preco"><small>{vezes}R$</small> <b>{preco(p["parcela"])}</b><small>/mês</small></p>{tot}'
             f'<ul class="plano-lista">{lis}</ul>'
             f'{btn_wa("Quero este plano", D["mensagens"]["plano"].replace("{plano}", p["nome"]), "btn btn-pri btn-bloco", "plano-" + p["id"])}</article>')
@@ -201,9 +294,10 @@ def card_plano(p, curto=False):
 def sec_planos(curto=False, ident='planos'):
     cards = ''.join(card_plano(p, curto) for p in D['planos'])
     menor = min(p['parcela'] for p in D['planos'])
+    maxd = pct(max(desconto(p)[0] for p in D['planos']))
     inc = '' if not curto else ('<ul class="inclui-todos">' + ''.join(f'<li>{CHECK}{e(x)}</li>' for x in D['planosIncluso']) + '</ul>')
     return (f'<section class="sec sec-planos" id="{ident}"><div class="cont">'
-            f'{titulo_secao("Planos e valores", "Quanto custa a consultoria online?", f"Planos a partir de R$ {menor} por mês. Todos têm treino, dieta e acompanhamento diário. Quanto mais longo o plano, menor o valor mensal.", "titulo-planos")}'
+            f'{titulo_secao("Planos e valores", "Quanto custa a consultoria online?", f"Planos a partir de R$ {menor} por mês. Todos têm treino, dieta e acompanhamento diário. Quanto mais longo o plano, maior o desconto: até {maxd}% sobre o mensal.", "titulo-planos")}'
             f'{inc}<div class="planos">{cards}</div><p class="nota">{e(D["planosObs"])}</p></div></section>')
 
 
@@ -212,11 +306,10 @@ def sec_resultados(titulo='Inspiração, superação e muita disciplina'):
         f'<li><button type="button" class="res-item" data-lightbox="{maior(r["foto"])}" aria-label="Ampliar: {e(r["alt"])}">'
         f'{img(r["foto"], r["alt"], "(min-width: 900px) 30vw, 80vw")}</button></li>' for r in D['resultados'])
     return (f'<section class="sec sec-resultados" id="resultados"><div class="cont">'
-            f'{titulo_secao("Resultados", titulo, "Resultado real de quem seguiu o método com consistência. Arraste para ver mais.")}</div>'
-            f'<ul class="resultados" data-arrasta>{fotos}</ul>'
+            f'{titulo_secao("Resultados", titulo, "Resultado real de quem seguiu o método com consistência. Arraste para girar e toque na foto para ampliar.")}</div>'
+            f'<div class="orbita-palco"><ul class="resultados" data-arrasta data-orbita>{fotos}</ul></div>'
             f'<div class="cont"><p class="nota">Imagens compartilhadas com autorização. Os resultados variam conforme o ponto de partida, a consistência e a adesão de cada aluno.</p>'
-            f'<p class="google-nota"><span class="estrelas" aria-hidden="true">★★★★★</span> Nota 5,0 no Google, com mais de 100 avaliações. '
-            f'<a href="{e(D["contato"]["avaliacoesGoogle"])}" target="_blank" rel="noopener">Ler as avaliações</a></p></div></section>')
+            f'</div></section>')
 
 
 def card_membro(m, nivel=3):
@@ -415,6 +508,7 @@ def pagina(caminho, titulo, descricao, corpo, atual='', ld=None, og_img=None, ti
 <link rel="preload" href="{u('assets/fonts/dm-sans-400.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{u('assets/css/site.css')}?v={VERSAO}">
 <script src="{u('assets/js/boot.js')}?v={VERSAO}"></script>
+<script src="{u('assets/js/abertura.js')}?v={VERSAO}" data-atlas="{u('assets/img/abertura.webp')}?v={VERSAO}" data-pecas='{ABERTURA}' defer></script>
 <script src="{u('assets/js/site.js')}?v={VERSAO}" defer></script>
 {medicao}
 {extra_head}
@@ -484,8 +578,11 @@ def p_inicio():
       <div class="acoes">{btn_wa('Falar no WhatsApp', evento='whatsapp-hero')}<a class="btn btn-sec" href="#como-funciona">Como funciona</a></div>
       <ul class="hero-provas"><li>{CHECK}Planos a partir de R$ {min(p['parcela'] for p in D['planos'])}/mês</li><li>{CHECK}Brasil e exterior</li><li>{CHECK}Nota 5,0 no Google</li></ul>
     </div>
-    <figure class="hero-foto">
-      {img(i['foto'], 'Nelson Neto, personal trainer e fundador do Nelson Neto Team', '(min-width: 900px) 40vw, 90vw', prioridade=True)}
+    <figure class="hero-foto hero-palco" data-palco>
+      <div class="palco" aria-hidden="true"><span class="palco-luz"></span><span class="palco-raios"></span><span class="palco-grade"></span></div>
+      <div class="orb orb-tras" aria-hidden="true"><span class="anel-caixa c2"><i class="anel"></i></span><span class="anel-caixa c1"><i class="anel"></i></span></div>
+      {img(i['foto'], 'Nelson Neto, personal trainer e fundador do Nelson Neto Team', '(min-width: 900px) 40vw, 90vw', 'hero-pessoa', prioridade=True)}
+      <div class="orb orb-frente" aria-hidden="true"><span class="anel-caixa c2"><i class="anel"></i></span><span class="anel-caixa c1"><i class="anel"></i></span></div>
       <figcaption>{e(i['assinatura'])}</figcaption>
     </figure>
   </div>
@@ -494,9 +591,15 @@ def p_inicio():
     corpo = (hero + sec_numeros() + sec_paises() +
              f'<section class="sec sec-manifesto"><div class="cont"><p class="selo">Quem somos</p><h2 class="sr">Sobre o Nelson Neto Team</h2><p class="manifesto" data-acende>{e(i["manifesto"])}</p>'
              f'<div class="pilares">{pil}</div><p class="sec-mais">{btn_wa("Quero falar com a equipe", evento="whatsapp-pilares", cls="btn btn-sec")}</p></div></section>'
-             + sec_etapas() + sec_resultados() + sec_equipe() +
+             + sec_etapas()
+             + sec_cta_faixa('Quer saber qual plano cabe na sua rotina?', 'Conte o seu objetivo e a sua rotina. A equipe responde e indica o melhor caminho, sem compromisso.', 'cta-meio-metodo', link=('Ver planos', '#planos'))
+             + sec_resultados() + sec_avaliacoes()
+             + sec_cta_faixa('A próxima história pode ser a sua.', 'Mais de 100 alunos já avaliaram com nota 5,0. Comece com uma conversa pelo WhatsApp.', 'cta-meio-avaliacoes', botao='Quero começar agora')
+             + sec_equipe() +
              f'<section class="sec"><div class="cont">{titulo_secao("Planos e formato", "Como a consultoria funciona na prática", "O que você precisa saber antes de chamar a gente no WhatsApp.")}{sec_formato()}</div></section>'
-             + sec_planos(curto=True) + sec_simulador() + sec_objetivos() + sec_para_quem() + sec_blog_recentes() +
+             + sec_planos(curto=True) + sec_simulador() + sec_objetivos() + sec_para_quem()
+             + sec_cta_faixa('Se você se viu na primeira lista, já dá para começar.', f'Planos a partir de R$ {min(p["parcela"] for p in D["planos"])}/mês, com treino, dieta e acompanhamento toda semana.', 'cta-meio-praquem', botao='Falar com a equipe')
+             + sec_blog_recentes() +
              sec_faq(D['faqInicio'], 'Perguntas que aparecem antes de começar') + sec_cta())
     ld = [ld_servico(), ld_faq(D['faqInicio'])]
     return pagina('', i['seoTitulo'], i['seoDescricao'], corpo, 'inicio', ld)
@@ -532,18 +635,25 @@ def p_consultoria():
 {sec_numeros()}
 <section class="sec"><div class="cont">{titulo_secao('Por que não funcionou até agora', 'O problema nunca foi falta de esforço', 'Você já tentou academia sozinho, planilha da internet e dieta da moda. O corpo não respondeu porque nada daquilo foi feito para você.')}
 <div class="pilares quatro">{prob}</div></div></section>
+{sec_cta_faixa('Chega de plano genérico.', 'Treino e dieta feitos para você, com ajuste toda semana. Fale com a equipe e tire as suas dúvidas.', 'cta-meio-problemas', link=('Ver planos e valores', '#planos'))}
 {sec_etapas('Como funciona', 'Do primeiro contato ao resultado', 'A consultoria online do Nelson Neto Team é um acompanhamento a distância com personal trainer e nutricionista.')}
 <section class="sec"><div class="cont">{titulo_secao('Entrega', 'O que você recebe e quando', 'O ritmo do acompanhamento é o mesmo em todos os planos.')}{sec_formato()}</div></section>
 {sec_resultados('Quem segue o plano, evolui')}
+{sec_avaliacoes()}
 {sec_objetivos()}
 {sec_equipe()}
 {sec_planos()}
 <section class="sec"><div class="cont">{titulo_secao('Comparação', 'Consultoria online, planilha ou personal presencial?')}{tab}</div></section>
+{sec_cta_faixa('Acompanhamento de personal, preço de consultoria.', f'O plano anual sai por R$ {min(p["parcela"] for p in D["planos"])}/mês, com personal e nutricionista no mesmo time.', 'cta-meio-comparacao', botao='Quero o melhor valor', msg=D['mensagens']['plano'].replace('{plano}', 'Plano Anual'))}
 {sec_para_quem()}
 {sec_faq(D['faqConsultoria'], 'Dúvidas sobre a consultoria online')}
 {sec_cta('Seu próximo resultado começa com uma conversa', 'Conte o seu objetivo no WhatsApp. A equipe explica os planos e marca a sua videochamada de avaliação.')}'''
     ld = [ld_servico(), ld_faq(D['faqConsultoria']), ld_migalhas(mig)] + ld_pessoas()
     return pagina(cam, 'Consultoria Online de Treino e Dieta: Preço e Como Funciona', 'Consultoria online com personal e nutricionista: avaliação por vídeo, treino no MFIT, dieta no Dietbox e check-in semanal. Planos de R$ 180 a R$ 400/mês.', corpo, 'consultoria', ld)
+
+
+TEMA_OBJ = {'consultoria-online-emagrecimento': 'Emagrecimento', 'consultoria-online-hipertrofia': 'Ganho de massa',
+            'personal-online-treino-em-casa': 'Rotina corrida', 'personal-trainer-online-exterior': 'Atendimento e suporte'}
 
 
 def p_objetivo(o):
@@ -565,8 +675,10 @@ def p_objetivo(o):
 </section>
 <section class="sec sec-manifesto"><div class="cont"><p class="selo">O problema</p><h2 class="sr">Por que o resultado não vem</h2><p class="manifesto" data-acende>{e(o['problema'])}</p></div></section>
 <section class="sec"><div class="cont">{titulo_secao('O que muda com a consultoria', 'Como a consultoria resolve isso')}<div class="pilares quatro">{ben}</div></div></section>
+{sec_cta_faixa('Vamos montar o seu plano?', 'Conte o seu objetivo pelo WhatsApp. A equipe explica como funciona para o seu caso e marca a avaliação.', 'cta-meio-' + o['slug'], msg, 'Quero começar', ('Ver planos', '#planos'))}
 {sec_etapas()}
 {sec_resultados('Resultados de quem seguiu o plano')}
+{sec_avaliacoes(o.get('temaAvaliacoes') or TEMA_OBJ.get(o['slug'], ''), 'O que dizem os alunos')}
 {sec_planos(curto=True)}
 {sec_equipe(link=True)}
 {sec_faq(o['faq'], 'Perguntas sobre ' + o['menu'].lower())}
@@ -591,6 +703,7 @@ def p_equipe():
   <p class="lead">Personal trainer, nutricionista, médico e psicóloga com registro nos seus conselhos, trabalhando no mesmo plano. No Brasil, prescrever dieta é atividade privativa do nutricionista (Lei nº 8.234/1991): por isso treino e dieta são feitos por profissionais diferentes, que conversam entre si.</p></div>
 </section>
 <section class="sec"><div class="cont perfis">{blocos}</div></section>
+{sec_avaliacoes('Atendimento e suporte', 'Como é ser acompanhado por essa equipe')}
 {sec_planos(curto=True)}
 {sec_cta()}'''
     return pagina(cam, 'Equipe: Personal, Nutricionista, Médico e Psicóloga',
@@ -651,6 +764,83 @@ def p_post(p):
     extra = f'<meta property="article:published_time" content="{p["data"]}">'
     tit = p['titulo'] + ' | Nelson Neto Team'
     return pagina(cam, tit if len(tit) <= 60 else p['titulo'], p['descricao'], corpo, 'blog', ld, img_abs(p['foto']), 'article', extra_head=extra)
+
+
+# ---------------------------------------------------------------- link da bio do Instagram (/bio/)
+def p_bio():
+    c = D['contato']; A = D.get('avaliacoes') or {}
+    utm = '?utm_source=instagram&utm_medium=bio&utm_campaign=link_bio'
+    def site(cam):
+        caminho, _, ancora = cam.partition('#')
+        return u(caminho) + utm + ('#' + ancora if ancora else '')
+    msg_ig = 'Olá! Vim pelo Instagram e quero saber mais sobre a consultoria online.'
+    menor = min(x['parcela'] for x in D['planos'])
+    maxd = pct(max(desconto(x)[0] for x in D['planos']))
+    IC = {
+        'wa': ICONE_WA.replace('class="ico"', 'class="ico" width="24" height="24"'),
+        'preco': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01"/></svg>',
+        'estrela': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9L12 2.8Z"/></svg>',
+        'ciclo': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>',
+        'equipe': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>',
+        'blog': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5ZM8 7h8M8 11h6"/></svg>',
+        'yt': '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>',
+    }
+    seta = '<svg class="link-go" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    def link(href, ic, tit, sub, cls='', evento='', alvo=False):
+        ext = ' target="_blank" rel="noopener"' if alvo else ''
+        ev = f' data-evento="{e(evento)}"' if evento else ''
+        return (f'<a class="link {cls}" href="{e(href)}"{ext}{ev}><span class="link-ic">{IC[ic]}</span>'
+                f'<span class="link-tx"><b>{e(tit)}</b><small>{e(sub)}</small></span>{seta}</a>')
+    objs = ''.join(f'<a class="obj" href="{e(site(o["slug"] + "/"))}">{e(o["menu"])}</a>' for o in D['objetivos'])
+    links = (link(wa(msg_ig), 'wa', 'Quero começar minha consultoria', 'Fale com a equipe pelo WhatsApp', 'link-wa', 'bio-whatsapp', True)
+             + link(site('consultoria-online-treino-e-dieta/#planos'), 'preco', 'Planos e valores', f'A partir de R$ {menor}/mês · até {maxd}% de desconto', evento='bio-planos')
+             + link(site('#avaliacoes'), 'estrela', 'Resultados e avaliações', f'Nota {A.get("nota", "5,0")} no Google, com {A.get("total", "100+")} avaliações', evento='bio-avaliacoes')
+             + link(site('#como-funciona'), 'ciclo', 'Como a consultoria funciona', 'Avaliação, plano, acompanhamento e ajuste todo mês', evento='bio-metodo')
+             + link(site('equipe/'), 'equipe', 'Conheça a equipe', 'Personal, nutricionista, médico e psicóloga', evento='bio-equipe')
+             + link(site('blog/'), 'blog', 'Blog', 'Treino e dieta explicados sem enrolação', evento='bio-blog')
+             + link(c['youtube'], 'yt', 'YouTube', 'Vídeos de treino e bastidores', 'link-fantasma', 'bio-youtube', True))
+    medicao = '' if DEMO else (f'<script src="{u("assets/js/medicao.js")}?v={VERSAO}" data-gtm="{e(D["site"]["gtm"])}" data-clarity="{e(D["site"]["clarity"])}" async></script>')
+    return f'''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(D['site']['nome'])} · Links</title>
+<meta name="description" content="Fale com a equipe do {e(D['site']['nome'])}, veja planos, resultados e como funciona a consultoria online de treino e dieta.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{DOM}bio/">
+<meta name="theme-color" content="#0D0D0D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{e(D['site']['nome'])}">
+<meta property="og:title" content="{e(D['site']['nome'])} · Consultoria online de treino e dieta">
+<meta property="og:description" content="Treino com personal, dieta com nutricionista e acompanhamento toda semana.">
+<meta property="og:image" content="{DOM}assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{u('assets/img/favicon.png')}" type="image/png">
+<link rel="apple-touch-icon" href="{u('assets/img/apple-touch-icon.png')}">
+<link rel="preload" href="{u('assets/fonts/posterama-2001-700.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{u('assets/css/bio.css')}?v={VERSAO}">
+<script src="{u('assets/js/bio.js')}?v={VERSAO}" defer></script>
+{medicao}
+</head>
+<body>
+<canvas class="fundo" aria-hidden="true"></canvas>
+<main class="bio">
+  <header class="bio-cab">
+    <div class="avatar"><span class="avatar-anel" aria-hidden="true"></span><span class="avatar-foto">{img('assets/img/fotos/nelson-recorte', 'Nelson Neto, personal trainer', '300px', prioridade=True)}</span></div>
+    <img class="bio-logo" src="{u('assets/img/logo.webp')}" alt="{e(D['site']['nome'])}" width="793" height="392">
+    <p class="bio-tag">Consultoria online de treino e dieta</p>
+    <p class="bio-sub">Personal e nutricionista no mesmo plano, com acompanhamento toda semana. No Brasil e no exterior.</p>
+    <p class="bio-status" data-status><span class="ponto"></span><span data-status-txt>{e(c['horario'])}</span></p>
+    <p class="bio-google"><span class="estrelas" aria-hidden="true">★★★★★</span> {e(A.get('nota', '5,0'))} no Google · {e(A.get('total', ''))} avaliações</p>
+  </header>
+  <nav class="links" aria-label="Links do {e(D['site']['nome'])}">{links}</nav>
+  <section class="objs" aria-label="Objetivos"><p>Qual é o seu objetivo?</p><div>{objs}</div></section>
+  <footer class="bio-rodape"><a href="mailto:{e(c['email'])}">{e(c['email'])}</a><span>© {datetime.date.today().year} {e(D['site']['nome'])} · <a href="{e(c['instagram'])}" target="_blank" rel="noopener">Instagram</a></span></footer>
+</main>
+</body>
+</html>
+'''
 
 
 ERROS = {
@@ -725,6 +915,7 @@ def main():
         gravar(o['slug'] + '/', p_objetivo(o))
     gravar('equipe/', p_equipe())
     gravar('blog/', p_blog())
+    gravar('bio/', p_bio())
     for p in D['posts']:
         gravar(f'blog/{p["slug"]}/', p_post(p))
     for cod, (t, x) in ERROS.items():

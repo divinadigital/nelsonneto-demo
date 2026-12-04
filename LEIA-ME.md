@@ -28,7 +28,7 @@ O GitHub Actions (`.github/workflows/publicar.yml`) roda isso sozinho a cada alt
 ## Páginas (endereços)
 `/` · `/consultoria-online-treino-e-dieta/` (mesmo endereço do site antigo) · `/consultoria-online-emagrecimento/` ·
 `/consultoria-online-hipertrofia/` · `/personal-online-treino-em-casa/` · `/personal-trainer-online-exterior/` · `/equipe/` ·
-`/blog/` e `/blog/<artigo>/` · erros `400 401 403 404 410 500 503` · `sitemap.xml`, `robots.txt`, `feed.xml`, `llms.txt`.
+`/blog/` e `/blog/<artigo>/` · `/bio/` (link da bio do Instagram, fora do Google) · erros `400 401 403 404 410 500 503` · `sitemap.xml`, `robots.txt`, `feed.xml`, `llms.txt`.
 
 ## SEO incluído
 - Título e descrição próprios por página (o painel tem a aba **Conferência de SEO** que mede o tamanho e mostra a prévia do Google).
@@ -47,6 +47,18 @@ Formato dos campos de lista (perguntas, benefícios, etapas): primeira linha = t
 uma linha em branco entre um item e outro. Artigos: `## ` vira subtítulo, `- ` vira item, `**negrito**`, `[texto](endereço)`.
 **Não mude o endereço de artigos e páginas depois de publicados** (o Google perde o link).
 
+## Efeitos e seções especiais
+- **Abertura com a logo**: 1 vez por visita; não roda para robôs do Google nem com "reduzir movimento"; tocar pula. A logo é recortada
+  em peças por `python tools/abertura.py` (precisa de Pillow e numpy; só rode de novo se a logo mudar). Para testar de novo, feche a aba.
+  `?sem-abertura` no endereço desliga.
+- **Foto do topo da inicial**: Nelson recortado (`nelson-recorte`) sobre um palco verde com anéis em órbita. Se trocar por uma foto
+  com fundo, o palco continua atrás dela.
+- **Avaliações do Google** (painel → Avaliações do Google): textos reais copiados do perfil (5,0 · 112 avaliações em 04/12/2026).
+  Os filtros procuram as palavras-chave em cada texto; filtros com menos de 2 avaliações somem. Não há marcação de nota para o Google
+  (o Google não mostra estrelas de autoavaliação).
+- **Planos**: o desconto em % e a economia em R$ são calculados sozinhos comparando com o plano mensal.
+- **Faixas de chamada (CTA)** no meio das páginas e **método em ciclo** (anel com o ponto que percorre as etapas; texto em painel → Como funciona → Ritmo).
+
 ## Preços
 Valores mais altos das duas páginas antigas (decisão de 04/12/2026): Mensal R$ 400 · Trimestral 3x R$ 300 · Semestral 6x R$ 250 ·
 Anual 12x R$ 180. Ao mudar preço no painel, confira também as perguntas que citam valores.
@@ -60,6 +72,7 @@ Para o painel publicar direto na Hostinger, ligue o deploy por Git da Hostinger 
 
 ## Para conferir antes de ir ao ar
 - Os 4 artigos do blog foram escritos como ponto de partida: revisar com o Nelson e a Ana Laura (nutrição).
-- Link das avaliações do Google (`contato.avaliacoesGoogle`): trocar pelo link do perfil da empresa.
+- Avaliações: atualizar a lista de vez em quando no painel (copiar do Google Maps).
+- Link da bio: colocar `https://nelsonnetoteam.com.br/bio/` no Instagram (os cliques chegam no Analytics como instagram / bio).
 - A fonte Posterama 2001 é comercial (Monotype); já era usada no site antigo. Confirmar que a licença cobre o site.
 - Fotos: há poucas imagens de treino/comida; fotos novas da equipe e de alunos (com autorização) deixam as páginas mais fortes.

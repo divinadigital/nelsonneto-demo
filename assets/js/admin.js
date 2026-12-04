@@ -21,7 +21,7 @@
   };
 
   var modo = '', token = '', repo = '', sha = '', original = null, dados = null, sujo = false, secaoAtual = 'seo';
-  var FOTOS = ['nelson-hero', 'nelson', 'ana-laura', 'luciano-gamero', 'tami-fagundes', 'plano-alimentar', 'treino-academia', 'resultado-1', 'resultado-2', 'resultado-3', 'resultado-4', 'resultado-5']
+  var FOTOS = ['nelson-recorte', 'nelson-hero', 'nelson', 'ana-laura', 'luciano-gamero', 'tami-fagundes', 'plano-alimentar', 'treino-academia', 'resultado-1', 'resultado-2', 'resultado-3', 'resultado-4', 'resultado-5']
     .map(function (n) { return 'assets/img/fotos/' + n; });
   var BLOCOS_FAQ = { a: 'p', b: 'r', dica: 'Pergunta na primeira linha, resposta nas linhas de baixo. Deixe uma linha em branco entre uma pergunta e outra.' };
   var BLOCOS_TT = { a: 'titulo', b: 'texto', dica: 'Título na primeira linha, texto nas linhas de baixo. Uma linha em branco entre um item e outro.' };
@@ -59,16 +59,16 @@
     { id: 'conteudos', titulo: 'Como funciona', desc: 'Pilares, etapas do método e formato do atendimento.', campos: [
       { k: 'pilares', r: 'Pilares (Treino, Dieta, Acompanhamento)', t: 'blocos', bl: BLOCOS_TT },
       { k: 'etapas', r: 'Etapas do método', t: 'blocos', bl: BLOCOS_TT },
+      { k: 'ritmo', r: 'Ritmo do acompanhamento (faixa abaixo do método)', t: 'blocos', bl: { a: 'quando', b: 'texto', dica: 'Quando na primeira linha (ex.: Toda semana), o que acontece na de baixo.' } },
       { k: 'formato', r: 'Formato do atendimento', t: 'blocos', bl: { a: 'rotulo', b: 'valor', dica: 'Nome na primeira linha (ex.: Check-in), valor na de baixo. Uma linha em branco entre um e outro.' } },
       { k: 'paises', r: 'Países com alunos (faixa que corre)', t: 'linhas' },
       { k: 'paraQuem.sim', r: '"Funciona quando você" (um por linha)', t: 'linhas' },
       { k: 'paraQuem.nao', r: '"Não é a melhor escolha se" (um por linha)', t: 'linhas' }
     ] },
-    { id: 'planos', titulo: 'Planos e preços', desc: 'Valores aparecem nos cartões, nas perguntas e nos dados para o Google. Lembre de conferir as respostas das perguntas que citam preço.', lista: 'planos', nomeItem: 'plano', resumo: 'nome',
+    { id: 'planos', titulo: 'Planos e preços', desc: 'Valores aparecem nos cartões, nas perguntas e nos dados para o Google. O desconto (%) e a economia em R$ são calculados sozinhos comparando com o plano de 1 parcela. Lembre de conferir as respostas das perguntas que citam preço.', lista: 'planos', nomeItem: 'plano', resumo: 'nome',
       novo: { id: '', nome: 'Novo plano', vezes: 1, parcela: 0, protocolos: '', renovacao: false, desconto: '', destaque: false }, item: [
         { k: 'nome', r: 'Nome', meio: true }, { k: 'protocolos', r: 'Protocolos', meio: true },
         { k: 'vezes', r: 'Número de parcelas', t: 'numero', meio: true }, { k: 'parcela', r: 'Valor por mês (R$)', t: 'numero', meio: true },
-        { k: 'desconto', r: 'Texto do desconto (vazio = não aparece)' },
         { k: 'renovacao', r: 'Treino e dieta renovados a cada 30 dias', t: 'liga' }, { k: 'destaque', r: 'Destacar como "Melhor valor"', t: 'liga' }],
       depois: [{ k: 'planosIncluso', r: 'Incluso em todos os planos (um por linha)', t: 'linhas' }, { k: 'planosObs', r: 'Observação abaixo dos planos', t: 'area' }] },
     { id: 'equipe', titulo: 'Equipe', desc: 'Profissionais. Aparecem na inicial, na consultoria e na página Equipe.', lista: 'equipe', nomeItem: 'profissional', resumo: 'nome', miniatura: 'foto',
@@ -81,6 +81,13 @@
     { id: 'resultados', titulo: 'Resultados', desc: 'Fotos de antes e depois (sempre com autorização do aluno).', lista: 'resultados', nomeItem: 'foto', resumo: 'alt', miniatura: 'foto',
       novo: { foto: '', alt: 'Antes e depois de aluno da consultoria online do Nelson Neto Team' }, item: [
         { k: 'foto', r: 'Foto', t: 'foto' }, { k: 'alt', r: 'Descrição da foto (para o Google e leitores de tela)' }] },
+    { id: 'avaliacoes', titulo: 'Avaliações do Google', desc: 'Copie aqui as avaliações reais do perfil no Google (não invente nem edite o sentido). As primeiras da lista aparecem primeiro no site.', lista: 'avaliacoes.lista', nomeItem: 'avaliação', resumo: 'nome',
+      novo: { nome: '', quando: '', texto: '' }, item: [
+        { k: 'nome', r: 'Nome como aparece no Google', meio: true }, { k: 'quando', r: 'Quando (ex.: nov. 2026)', meio: true },
+        { k: 'texto', r: 'Texto da avaliação', t: 'area' }],
+      depois: [{ k: 'avaliacoes.nota', r: 'Nota no Google (ex.: 5,0)', meio: true }, { k: 'avaliacoes.total', r: 'Total de avaliações no Google', t: 'numero', meio: true },
+        { k: 'avaliacoes.link', r: 'Link do perfil no Google Maps', t: 'url' },
+        { k: 'avaliacoes.temas', r: 'Palavras-chave dos filtros', t: 'blocos', bl: { a: 'nome', b: 'palavras', dica: 'Nome do filtro na primeira linha (ex.: Emagrecimento) e, na de baixo, as palavras que ele procura separadas por | (ex.: emagre|perdi|quilos). Filtros com menos de 2 avaliações não aparecem.' } }] },
     { id: 'objetivos', titulo: 'Páginas de objetivo', desc: 'Emagrecimento, hipertrofia, treino em casa e exterior. Cada uma é uma página própria no Google.', lista: 'objetivos', nomeItem: 'página', resumo: 'menu', miniatura: 'foto',
       novo: { slug: '', menu: 'Nova página', seoTitulo: '', seoDescricao: '', selo: '', titulo: '', intro: '', foto: 'assets/img/fotos/nelson', fotoAlt: '', problema: '', beneficios: [], faq: [] }, item: [
         { k: 'menu', r: 'Nome no menu', meio: true }, { k: 'slug', r: 'Endereço (não mude depois de publicado)', meio: true },

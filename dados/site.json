@@ -1,0 +1,645 @@
+{
+  "site": {
+    "nome": "Nelson Neto Team",
+    "dominio": "https://nelsonnetoteam.com.br/",
+    "slogan": "Consultoria esportiva online · Treino, dieta e acompanhamento",
+    "descricao": "Consultoria online de treino e dieta com personal trainer, nutricionista, médico e psicóloga no mesmo time. Planos a partir de R$ 180/mês, no Brasil e no exterior.",
+    "gtm": "GTM-586KHDHZ",
+    "clarity": "yxp1sne3yv",
+    "fundacao": "2015"
+  },
+  "contato": {
+    "whatsapp": "5548991182234",
+    "telefone": "(48) 99118-2234",
+    "email": "teamnelsonneto@gmail.com",
+    "cidade": "Palhoça",
+    "uf": "SC",
+    "horario": "Segunda a sexta, das 8h às 18h (horário de Brasília)",
+    "instagram": "https://www.instagram.com/nelsonnetoteam/",
+    "youtube": "https://www.youtube.com/@Nelsonnetoteam",
+    "avaliacoesGoogle": "https://www.google.com/search?q=Nelson+Neto+Team+avalia%C3%A7%C3%B5es"
+  },
+  "mensagens": {
+    "padrao": "Olá! Vim pelo site e quero saber mais sobre a consultoria online.",
+    "plano": "Olá! Vim pelo site e tenho interesse no {plano}.",
+    "objetivo": "Olá! Vim pelo site. Meu objetivo é {objetivo} e quero entender como a consultoria funciona para mim."
+  },
+  "numeros": [
+    {
+      "valor": 10,
+      "prefixo": "+",
+      "sufixo": "",
+      "rotulo": "anos de experiência"
+    },
+    {
+      "valor": 500,
+      "prefixo": "+",
+      "sufixo": "",
+      "rotulo": "alunos atendidos"
+    },
+    {
+      "valor": 5,
+      "prefixo": "",
+      "sufixo": ",0",
+      "rotulo": "no Google, com +100 avaliações"
+    },
+    {
+      "valor": 4,
+      "prefixo": "",
+      "sufixo": "",
+      "rotulo": "profissionais no mesmo time"
+    }
+  ],
+  "inicio": {
+    "seoTitulo": "Personal Trainer e Nutricionista Online | Nelson Neto Team",
+    "seoDescricao": "Consultoria online de treino e dieta a partir de R$ 180/mês, com personal, nutricionista, médico e psicóloga. Para quem mora no Brasil ou no exterior.",
+    "selo": "Consultoria online de treino e dieta personalizados",
+    "titulo": "A consultoria",
+    "destaque": "à prova de desculpa.",
+    "texto": "Treino que cabe na sua semana. Dieta com o que você gosta de comer. Acompanhamento individual com personal, nutricionista, médico e psicóloga no mesmo time.",
+    "foto": "assets/img/fotos/nelson-hero",
+    "assinatura": "Nelson Neto · Personal e coach de bodybuilding",
+    "manifesto": "Não é o personal te mandando treino e o nutri te mandando dieta. É um time que conversa entre si, olha os seus registros toda semana e ajusta o plano até o resultado aparecer."
+  },
+  "pilares": [
+    {
+      "titulo": "Treino",
+      "texto": "Montado para onde você treina: em casa, na academia do prédio, na academia de bairro ou no hotel da viagem de trabalho. O plano se ajusta ao equipamento que você tem, não ao equipamento ideal."
+    },
+    {
+      "titulo": "Dieta",
+      "texto": "Montada com base no que você gosta de comer. Sem proibição absurda, sem cardápio impossível de manter, sem cinco refeições idênticas todos os dias. Comida que dá para repetir."
+    },
+    {
+      "titulo": "Acompanhamento",
+      "texto": "Direto com a equipe. Você manda o registro, tira dúvida e recebe ajuste. Sem grupo de mil pessoas, sem fila."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Avaliação e anamnese",
+      "texto": "Uma videochamada para entender o ponto de partida: histórico de treino, lesões, rotina, objetivo, exames recentes e o que você gosta de comer. É aqui que separamos o que é viável do que é fantasia."
+    },
+    {
+      "titulo": "Construção do plano",
+      "texto": "O personal monta o treino no MFIT Personal com base no seu nível, no tempo e no equipamento disponível. A nutricionista monta o plano alimentar no Dietbox. Os dois conversam antes do plano chegar até você."
+    },
+    {
+      "titulo": "Execução com acompanhamento",
+      "texto": "Você treina, registra e recebe ajuste. Suporte diário no WhatsApp, check-in toda semana e correção de execução por vídeo. Mudou alguma coisa na semana? A gente recalibra."
+    },
+    {
+      "titulo": "Reavaliação contínua",
+      "texto": "A cada ciclo, normalmente uma vez por mês, revisamos o que funcionou, o que precisa mudar e para onde ir. Resultado bom não é resultado de pico: é o que se repete semana após semana."
+    }
+  ],
+  "formato": [
+    {
+      "rotulo": "Check-in",
+      "valor": "Semanal"
+    },
+    {
+      "rotulo": "Resposta da equipe",
+      "valor": "Em até 24h, em dias úteis"
+    },
+    {
+      "rotulo": "Correção de execução",
+      "valor": "Por vídeo: você grava o exercício e a equipe corrige"
+    },
+    {
+      "rotulo": "Aplicativos",
+      "valor": "MFIT Personal para o treino (cargas e séries) e Dietbox para a dieta"
+    },
+    {
+      "rotulo": "Ajuste do plano",
+      "valor": "Conforme a sua evolução, normalmente uma vez por mês"
+    },
+    {
+      "rotulo": "Onde atendemos",
+      "valor": "Todo o Brasil e brasileiros no exterior"
+    },
+    {
+      "rotulo": "Pagamento",
+      "valor": "PIX, cartão de crédito ou transferência internacional via Wise"
+    }
+  ],
+  "planos": [
+    {
+      "id": "mensal",
+      "nome": "Plano Mensal",
+      "vezes": 1,
+      "parcela": 400,
+      "protocolos": "1 protocolo de treino e 1 de dieta",
+      "renovacao": false,
+      "desconto": "",
+      "destaque": false
+    },
+    {
+      "id": "trimestral",
+      "nome": "Plano Trimestral",
+      "vezes": 3,
+      "parcela": 300,
+      "protocolos": "3 protocolos de treino e 3 de dieta",
+      "renovacao": true,
+      "desconto": "25% de desconto sobre o mensal",
+      "destaque": false
+    },
+    {
+      "id": "semestral",
+      "nome": "Plano Semestral",
+      "vezes": 6,
+      "parcela": 250,
+      "protocolos": "6 protocolos de treino e 6 de dieta",
+      "renovacao": true,
+      "desconto": "37,5% de desconto sobre o mensal",
+      "destaque": false
+    },
+    {
+      "id": "anual",
+      "nome": "Plano Anual",
+      "vezes": 12,
+      "parcela": 180,
+      "protocolos": "12 protocolos de treino e 12 de dieta",
+      "renovacao": true,
+      "desconto": "55% de desconto sobre o mensal",
+      "destaque": true
+    }
+  ],
+  "planosIncluso": [
+    "Avaliação inicial por videochamada",
+    "Treino com personal no MFIT Personal",
+    "Dieta com nutricionista no Dietbox",
+    "Suporte diário no WhatsApp",
+    "Check-in semanal",
+    "Correção de execução por vídeo"
+  ],
+  "planosObs": "Pagamento por PIX ou cartão de crédito. Para quem mora fora do Brasil, também por transferência internacional via Wise. Consultas com médico e psicóloga são opcionais, com condição especial para alunos.",
+  "equipe": [
+    {
+      "id": "nelson-neto",
+      "nome": "Nelson Neto",
+      "registro": "CREF 043715-G/SC",
+      "cargo": "Personal trainer e fundador",
+      "opcional": false,
+      "foto": "assets/img/fotos/nelson",
+      "area": "Treino",
+      "formacao": [
+        "Bacharel em Educação Física",
+        "Coach de bodybuilding",
+        "Especialista em emagrecimento e hipertrofia",
+        "Multicampeão no fisiculturismo amador"
+      ],
+      "bio": "Fundador do Nelson Neto Team, conduz a avaliação inicial e monta os treinos. São mais de 10 anos de experiência e mais de 500 alunos atendidos, com especialidade em hipertrofia e emagrecimento."
+    },
+    {
+      "id": "ana-laura",
+      "nome": "Ana Laura",
+      "registro": "CRN10/8001",
+      "cargo": "Nutricionista da consultoria",
+      "opcional": false,
+      "foto": "assets/img/fotos/ana-laura",
+      "area": "Nutrição",
+      "formacao": [
+        "Bacharel em Nutrição",
+        "Especialista em Nutrição Clínica, Oncológica e Saúde da Família e Comunidade"
+      ],
+      "bio": "Monta e ajusta o plano alimentar de cada aluno no Dietbox, a partir da rotina, do objetivo e dos alimentos que a pessoa gosta e encontra onde mora."
+    },
+    {
+      "id": "luciano-gamero",
+      "nome": "Dr. Luciano Gamero",
+      "registro": "CRM 36.277/PR",
+      "cargo": "Médico (opcional)",
+      "opcional": true,
+      "foto": "assets/img/fotos/luciano-gamero",
+      "area": "Medicina",
+      "formacao": [
+        "Pós-graduando em Hormonologia",
+        "Atendimento em hipertrofia, alta performance e emagrecimento"
+      ],
+      "bio": "Atende os alunos que querem acompanhamento médico junto com o treino e a dieta. A consulta é opcional, com condição especial para alunos."
+    },
+    {
+      "id": "tami-fagundes",
+      "nome": "Tami Fagundes",
+      "registro": "CRP-08/22177",
+      "cargo": "Psicóloga (opcional)",
+      "opcional": true,
+      "foto": "assets/img/fotos/tami-fagundes",
+      "area": "Psicologia",
+      "formacao": [
+        "Compulsão alimentar e comportamentos compulsivos",
+        "Regulação emocional e motivação para mudança"
+      ],
+      "bio": "Ajuda quem trava na parte emocional do processo: compulsão, ansiedade com comida e motivação para manter a mudança. A consulta é opcional, com condição especial para alunos."
+    }
+  ],
+  "resultados": [
+    {
+      "foto": "assets/img/fotos/resultado-1",
+      "alt": "Antes e depois de aluna da consultoria online do Nelson Neto Team"
+    },
+    {
+      "foto": "assets/img/fotos/resultado-2",
+      "alt": "Antes e depois de aluno da consultoria online do Nelson Neto Team"
+    },
+    {
+      "foto": "assets/img/fotos/resultado-3",
+      "alt": "Antes e depois de aluno da consultoria online do Nelson Neto Team"
+    },
+    {
+      "foto": "assets/img/fotos/resultado-4",
+      "alt": "Antes e depois de aluna da consultoria online do Nelson Neto Team"
+    },
+    {
+      "foto": "assets/img/fotos/resultado-5",
+      "alt": "Antes e depois de aluno da consultoria online do Nelson Neto Team"
+    }
+  ],
+  "paises": [
+    "Brasil",
+    "Inglaterra",
+    "Irlanda",
+    "Espanha",
+    "Áustria",
+    "Estados Unidos",
+    "Canadá"
+  ],
+  "paraQuem": {
+    "sim": [
+      "Quer condicionamento, força e composição corporal melhor de forma consistente",
+      "Trabalha, tem família, tem rotina cheia e precisa de um plano que caiba na sua vida",
+      "Já tentou treinar sozinho, com app ou planilha solta, e não conseguiu manter",
+      "Quer evoluir sem cardápio sem graça e sem 2 horas de academia por dia",
+      "Pensa no físico de hoje, mas também no físico que vai querer ter aos 50, 60, 70"
+    ],
+    "nao": [
+      "Quer transformação extrema em 30 dias",
+      "Não quer seguir um plano com o mínimo de organização",
+      "Procura atalho, não método"
+    ]
+  },
+  "faqInicio": [
+    {
+      "p": "Online funciona mesmo? Não preciso de presencial?",
+      "r": "Funciona quando o método é estruturado e o acompanhamento é ativo. A maior parte dos nossos alunos treina em academia comum ou em casa, com plano detalhado e ajuste contínuo. Online é uma escolha estratégica: você ganha flexibilidade sem perder qualidade."
+    },
+    {
+      "p": "Eu treino em casa. Isso serve?",
+      "r": "Serve. O treino é montado para o lugar onde você treina. Se é casa com pouco equipamento, é treino pensado para casa com pouco equipamento. Se é academia de prédio, é treino pensado para academia de prédio."
+    },
+    {
+      "p": "A dieta vai ser chata?",
+      "r": "Não. A dieta é montada pela nutricionista com base no que você gosta de comer, na sua rotina e no seu objetivo. Restrição inteligente quando faz sentido, sem cardápio que ninguém mantém."
+    },
+    {
+      "p": "Não tenho 1h30 por dia para treinar.",
+      "r": "A maioria dos alunos também não tem. Treino de 40 a 60 minutos funciona quando é bem estruturado. O plano se molda ao tempo que você tem."
+    },
+    {
+      "p": "E se eu sair da rotina? Viagem, lesão, semana fora da curva.",
+      "r": "A consultoria existe justamente para esses momentos. Viagem entra em treino adaptado. Lesão entra em readaptação com a equipe. Semana fora da curva, a gente recalibra."
+    },
+    {
+      "p": "Quanto custa a consultoria?",
+      "r": "Os planos começam em R$ 180 por mês. Mensal: R$ 400. Trimestral: 3x de R$ 300. Semestral: 6x de R$ 250. Anual: 12x de R$ 180. Todos incluem treino com personal, dieta com nutricionista, suporte diário no WhatsApp, check-in semanal e correção de execução por vídeo."
+    },
+    {
+      "p": "Atendem em qualquer cidade? E quem mora fora do Brasil?",
+      "r": "Sim. A consultoria é 100% online e atende todo o Brasil e brasileiros no exterior. Já temos alunos na Inglaterra, Irlanda, Espanha, Áustria, Estados Unidos e Canadá. O atendimento é em português."
+    },
+    {
+      "p": "Quanto tempo até começar a ver resultado?",
+      "r": "Depende do ponto de partida e da consistência. O que prometemos é processo, não data. Quem segue o plano costuma sentir diferença de disposição nas primeiras semanas; a mudança de composição corporal aparece com a consistência ao longo dos meses."
+    }
+  ],
+  "faqConsultoria": [
+    {
+      "p": "O que é consultoria online de treino e dieta?",
+      "r": "É um acompanhamento profissional a distância: o personal trainer monta o treino e a nutricionista monta o plano alimentar a partir de uma avaliação da sua rotina e do seu objetivo. Você executa onde estiver, envia registros e a equipe ajusta o plano conforme a sua evolução."
+    },
+    {
+      "p": "Qual a diferença entre os planos?",
+      "r": "O que muda é a duração e o valor por mês. O acompanhamento é o mesmo em todos: treino, dieta, suporte diário, check-in semanal, correção por vídeo e ajustes conforme a evolução. Nos planos trimestral, semestral e anual, o treino e a dieta são renovados a cada 30 dias."
+    },
+    {
+      "p": "Qual a diferença entre consultoria online e planilha de treino?",
+      "r": "A planilha é um modelo pronto e não muda quando você muda. Na consultoria, treino e dieta são montados para você, a execução é corrigida por vídeo e o plano é ajustado com base no que acontece na prática."
+    },
+    {
+      "p": "A consultoria inclui dieta? Quem monta?",
+      "r": "Sim. A dieta é montada pela nutricionista Ana Laura (CRN10/8001) e entregue no Dietbox. No Brasil, prescrever dieta é atividade privativa do nutricionista (Lei nº 8.234/1991), por isso treino e dieta são feitos por profissionais diferentes."
+    },
+    {
+      "p": "Como o personal corrige a execução dos exercícios a distância?",
+      "r": "Por vídeo. Você grava o exercício, envia pelo WhatsApp e recebe a correção com o que ajustar na técnica."
+    },
+    {
+      "p": "Quais aplicativos a consultoria usa?",
+      "r": "O treino fica no MFIT Personal, onde você registra cargas e séries. A dieta fica no Dietbox."
+    },
+    {
+      "p": "Preciso treinar em academia?",
+      "r": "Não. O treino é montado para o lugar onde você treina: academia completa, academia do prédio, casa com pouco equipamento ou hotel em viagem."
+    },
+    {
+      "p": "Médico e psicóloga estão inclusos no plano?",
+      "r": "Não. A nutricionista está inclusa em todos os planos. As consultas com o Dr. Luciano Gamero (CRM 36.277/PR) e com a psicóloga Tami Fagundes (CRP-08/22177) são opcionais, com condição especial para alunos."
+    },
+    {
+      "p": "Como faço para começar?",
+      "r": "Chame a equipe no WhatsApp (48) 99118-2234. A equipe explica os planos e marca a videochamada de avaliação. Depois disso, o treino e a dieta chegam no app."
+    }
+  ],
+  "comparacao": {
+    "colunas": [
+      "Consultoria Nelson Neto Team",
+      "Planilha ou app pronto",
+      "Personal presencial"
+    ],
+    "linhas": [
+      [
+        "Quem monta o treino",
+        "Personal com CREF, a partir da sua avaliação",
+        "Modelo pronto, igual para muita gente",
+        "Personal com CREF"
+      ],
+      [
+        "Quem monta a dieta",
+        "Nutricionista com CRN",
+        "Em geral, não inclui",
+        "Não inclui: dieta é com nutricionista"
+      ],
+      [
+        "Acompanhamento",
+        "Suporte diário, check-in semanal e ajuste mensal",
+        "Raro ou nenhum",
+        "Durante a aula"
+      ],
+      [
+        "Correção de execução",
+        "Por vídeo",
+        "Não tem",
+        "Ao vivo, na hora"
+      ],
+      [
+        "Horário",
+        "Você treina quando puder",
+        "Você treina quando puder",
+        "Horário marcado"
+      ],
+      [
+        "Onde funciona",
+        "Qualquer lugar, inclusive fora do Brasil",
+        "Qualquer lugar",
+        "Onde o personal atende"
+      ],
+      [
+        "Custo",
+        "A partir de R$ 180/mês",
+        "Baixo ou gratuito",
+        "Cobrado por aula"
+      ]
+    ]
+  },
+  "objetivos": [
+    {
+      "slug": "consultoria-online-emagrecimento",
+      "menu": "Emagrecimento",
+      "seoTitulo": "Consultoria Online para Emagrecimento | Nelson Neto Team",
+      "seoDescricao": "Emagreça sem dieta que você abandona: treino com personal, dieta com nutricionista e check-in semanal. 100% online, a partir de R$ 180/mês.",
+      "selo": "Emagrecimento",
+      "titulo": "Consultoria online para emagrecimento",
+      "intro": "Perder gordura sem cardápio impossível, sem efeito sanfona e sem viver de salada. A nutricionista monta o plano com o que você gosta, o personal ajusta o treino para preservar massa muscular e o check-in semanal mostra se o caminho está certo.",
+      "foto": "assets/img/fotos/plano-alimentar",
+      "fotoAlt": "Prato de refeição equilibrada de um plano alimentar para emagrecimento",
+      "problema": "Dieta da moda funciona por duas semanas. Depois vem a fome, a compulsão no fim de semana e a sensação de que nada funciona. O problema não é falta de força de vontade: é um plano que não foi feito para a sua vida.",
+      "beneficios": [
+        {
+          "titulo": "Plano alimentar que dá para repetir",
+          "texto": "Montado pela nutricionista Ana Laura com os alimentos que você gosta e encontra no mercado. Sem proibição sem motivo."
+        },
+        {
+          "titulo": "Treino que preserva músculo",
+          "texto": "Emagrecer não é só perder peso na balança. O treino de força protege a massa muscular, e é ela que mantém o corpo firme e o metabolismo ativo."
+        },
+        {
+          "titulo": "Check-in toda semana",
+          "texto": "Você registra peso, medidas e fotos; a equipe acompanha a tendência e ajusta antes de o resultado travar."
+        },
+        {
+          "titulo": "Apoio para a parte emocional",
+          "texto": "Se a dificuldade é compulsão ou ansiedade com comida, a psicóloga Tami Fagundes atende como opcional, com condição especial para alunos."
+        }
+      ],
+      "faq": [
+        {
+          "p": "Vou passar fome?",
+          "r": "A ideia é o contrário: um plano que você consegue manter. A nutricionista distribui as refeições conforme a sua rotina e escolhe alimentos que dão saciedade, com os ajustes feitos a partir do seu check-in."
+        },
+        {
+          "p": "Preciso fazer muito cardio para emagrecer?",
+          "r": "Não necessariamente. O que move a perda de gordura é o conjunto de alimentação, treino de força, movimento no dia a dia e sono. O cardio entra quando faz sentido para o seu caso e o seu tempo."
+        },
+        {
+          "p": "Quanto peso dá para perder por mês?",
+          "r": "Depende do ponto de partida, da consistência e da saúde de cada pessoa, por isso não prometemos números. O foco é perder gordura de forma sustentável e manter o resultado."
+        },
+        {
+          "p": "Funciona para quem tem pouco tempo?",
+          "r": "Sim. Os treinos costumam ter de 40 a 60 minutos e são montados para os dias e o local que você tem."
+        }
+      ]
+    },
+    {
+      "slug": "consultoria-online-hipertrofia",
+      "menu": "Hipertrofia",
+      "seoTitulo": "Consultoria Online para Hipertrofia | Nelson Neto Team",
+      "seoDescricao": "Ganhe massa muscular com treino que evolui, correção de execução por vídeo e dieta com nutricionista. Com o coach de bodybuilding Nelson Neto.",
+      "selo": "Hipertrofia",
+      "titulo": "Consultoria online para hipertrofia",
+      "intro": "Hipertrofia é a especialidade do Nelson Neto, coach de bodybuilding e multicampeão no fisiculturismo amador. Carga e volume ajustados pelos seus registros no app, execução corrigida por vídeo e dieta acompanhando o ganho de massa.",
+      "foto": "assets/img/fotos/treino-academia",
+      "fotoAlt": "Aluno treinando com barra na academia durante treino de hipertrofia",
+      "problema": "Treinar pesado por meses e continuar igual costuma ter três causas: treino que não progride, execução que tira o estímulo do músculo certo e alimentação que não sustenta o ganho. A consultoria cuida das três.",
+      "beneficios": [
+        {
+          "titulo": "Progressão de carga planejada",
+          "texto": "Você registra cargas e séries no MFIT Personal. O personal acompanha e ajusta volume, intensidade e exercícios para o treino continuar evoluindo."
+        },
+        {
+          "titulo": "Execução corrigida por vídeo",
+          "texto": "Grave o exercício e receba a correção. Técnica certa coloca a tensão no músculo que você quer crescer e reduz o risco de lesão."
+        },
+        {
+          "titulo": "Dieta para ganho de massa",
+          "texto": "A nutricionista monta o plano alimentar com a energia e a proteína que o seu objetivo pede, sem precisar comer o que você não gosta."
+        },
+        {
+          "titulo": "Experiência de palco",
+          "texto": "Método de quem compete no fisiculturismo, adaptado para quem quer ganhar massa com saúde, competindo ou não."
+        }
+      ],
+      "faq": [
+        {
+          "p": "Serve para quem está começando?",
+          "r": "Sim. O plano parte do seu nível atual. Para iniciantes, o foco é técnica e progressão segura; para quem já treina há anos, o trabalho é quebrar platôs."
+        },
+        {
+          "p": "Vocês preparam atletas para competição?",
+          "r": "O Nelson Neto é coach de bodybuilding e multicampeão no fisiculturismo amador. Se o seu objetivo é competir, conte no WhatsApp para a equipe avaliar o seu caso."
+        },
+        {
+          "p": "Preciso tomar suplemento?",
+          "r": "Não é obrigatório. Suplementação entra só quando faz sentido para o seu caso, com orientação da nutricionista ou do médico."
+        },
+        {
+          "p": "Quanto tempo leva para ganhar massa?",
+          "r": "Ganho de massa muscular é um processo de meses. A consistência no treino, na alimentação e no descanso é o que define o ritmo."
+        }
+      ]
+    },
+    {
+      "slug": "personal-online-treino-em-casa",
+      "menu": "Treino em casa",
+      "seoTitulo": "Personal Online para Treino em Casa | Nelson Neto Team",
+      "seoDescricao": "Treino montado para o equipamento que você tem: casa, academia do prédio ou hotel. Correção por vídeo e dieta com nutricionista. Desde R$ 180/mês.",
+      "selo": "Treino em casa",
+      "titulo": "Personal online para treino em casa",
+      "intro": "Academia completa, academia do prédio, casa com um par de halteres ou hotel em viagem. O treino é montado para onde você treina e muda quando você muda.",
+      "foto": "assets/img/fotos/nelson",
+      "fotoAlt": "Nelson Neto, personal trainer online, que monta treinos para casa e academia",
+      "problema": "Vídeo de treino na internet não sabe quanto peso você tem em casa, nem se o seu joelho reclama no agachamento. Sem progressão e sem correção, o treino em casa vira repetição e para de dar resultado.",
+      "beneficios": [
+        {
+          "titulo": "Feito com o que você tem",
+          "texto": "Na avaliação você conta qual equipamento tem. O personal escolhe os exercícios e as variações a partir disso."
+        },
+        {
+          "titulo": "Progressão mesmo com pouco peso",
+          "texto": "Tempo de execução, pausas, repetições e variações mais difíceis fazem o treino evoluir mesmo sem anilhas novas."
+        },
+        {
+          "titulo": "Correção por vídeo",
+          "texto": "Sem ninguém ao lado, a correção por vídeo garante que você está fazendo do jeito certo."
+        },
+        {
+          "titulo": "Treino de 40 a 60 minutos",
+          "texto": "Feito para caber entre o trabalho e a família, nos dias que você realmente consegue treinar."
+        }
+      ],
+      "faq": [
+        {
+          "p": "Dá para ter resultado treinando só em casa?",
+          "r": "Dá, desde que o treino tenha progressão e boa execução. O plano é montado para o seu equipamento e ajustado conforme a sua evolução."
+        },
+        {
+          "p": "Que equipamento eu preciso comprar?",
+          "r": "Nenhum para começar. Se fizer sentido, a equipe sugere itens simples e baratos que ampliam as opções de treino."
+        },
+        {
+          "p": "E se eu alternar entre casa e academia?",
+          "r": "Sem problema. O treino pode ter versões para cada lugar, e muda quando a sua rotina muda."
+        }
+      ]
+    },
+    {
+      "slug": "personal-trainer-online-exterior",
+      "menu": "Brasileiros no exterior",
+      "seoTitulo": "Personal e Nutricionista Online para Brasileiros no Exterior",
+      "seoDescricao": "Treino e dieta em português, com a comida do país onde você mora. Alunos na Inglaterra, Irlanda, Espanha, EUA e Canadá. Pagamento via Wise.",
+      "selo": "Brasileiros no exterior",
+      "titulo": "Personal e nutricionista online para brasileiros no exterior",
+      "intro": "Já temos alunos na Inglaterra, Irlanda, Espanha, Áustria, Estados Unidos e Canadá. Mesmo time, mesmo formato e atendimento em português, com a dieta montada com a comida que você encontra aí.",
+      "foto": "assets/img/fotos/nelson-hero",
+      "fotoAlt": "Nelson Neto, personal trainer online que atende brasileiros no exterior",
+      "problema": "Morar fora muda tudo: o mercado, a academia, o fuso e o idioma. Personal local cobra caro e nem sempre entende o seu jeito de comer; dieta brasileira pede produtos que você não acha.",
+      "beneficios": [
+        {
+          "titulo": "Dieta com a comida daí",
+          "texto": "O plano alimentar é montado com o que você encontra no mercado do país onde mora, não com produtos brasileiros que você não acha."
+        },
+        {
+          "titulo": "Treino com a sua academia",
+          "texto": "Os exercícios são escolhidos a partir dos equipamentos que você tem. Mudou de academia ou de cidade, o treino muda junto."
+        },
+        {
+          "titulo": "Fuso resolvido",
+          "texto": "Check-in e vídeos vão pelo app e pelo WhatsApp, no seu horário. A equipe responde em até 24h em dias úteis."
+        },
+        {
+          "titulo": "Pagamento sem complicação",
+          "texto": "Cartão de crédito, PIX ou transferência internacional via Wise."
+        }
+      ],
+      "faq": [
+        {
+          "p": "O atendimento é em português?",
+          "r": "Sim. Toda a consultoria é em português, com a mesma equipe que atende os alunos no Brasil."
+        },
+        {
+          "p": "Como funciona o fuso horário?",
+          "r": "Você manda check-in, vídeos e dúvidas quando puder, pelo app e pelo WhatsApp. A equipe responde em até 24h em dias úteis (horário de Brasília)."
+        },
+        {
+          "p": "Como pago morando fora?",
+          "r": "Por cartão de crédito, PIX (se tiver conta no Brasil) ou transferência internacional via Wise."
+        },
+        {
+          "p": "A dieta vai ter comida brasileira?",
+          "r": "Pode ter o que você encontrar aí. A nutricionista monta o plano com os alimentos disponíveis no país onde você mora e com o que você gosta de comer."
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "consultoria-online-de-treino-funciona",
+      "titulo": "Consultoria online de treino funciona? O que avaliar antes",
+      "descricao": "Quando a consultoria online de treino e dieta funciona, o que precisa estar incluído e os sinais de alerta antes de contratar um personal a distância.",
+      "data": "2026-12-04",
+      "autor": "Equipe Nelson Neto Team",
+      "tema": "Consultoria",
+      "foto": "assets/img/fotos/treino-academia",
+      "conteudo": "Treinar com acompanhamento a distância deixou de ser novidade. Mas a pergunta continua a mesma: consultoria online funciona ou é só uma planilha mais cara? A resposta depende menos do formato e mais do que está incluído nele.\n\n## Quando a consultoria online funciona\n\nO que faz alguém evoluir não é o personal estar do lado na hora do exercício. É ter um plano feito para a sua realidade, alguém olhando os seus registros e ajustes feitos no momento certo. Quando esses três pontos existem, o online entrega resultado com uma vantagem: você treina no horário e no lugar que cabem na sua vida.\n\n## O que precisa estar incluído\n\n- **Avaliação de verdade**: uma conversa ou videochamada sobre rotina, histórico de treino, lesões, objetivo e alimentação. Formulário automático não substitui isso.\n- **Treino e dieta feitos por profissionais habilitados**: treino com personal (CREF) e plano alimentar com nutricionista (CRN). No Brasil, prescrever dieta é atividade privativa do nutricionista.\n- **Check-in frequente**: sem acompanhamento, ninguém percebe quando o resultado trava.\n- **Correção de execução**: por vídeo, para garantir que a técnica está certa.\n- **Ajustes periódicos**: o plano precisa mudar quando você muda.\n\n## Sinais de alerta\n\n- Promessa de transformação extrema em 30 dias.\n- Treino e cardápio iguais para todo mundo.\n- Nenhum canal para tirar dúvidas, ou atendimento só em grupo.\n- Dieta montada por quem não é nutricionista.\n\n## Consultoria, planilha ou personal presencial?\n\nA planilha é barata, mas não muda quando você muda. O personal presencial corrige ao vivo, mas exige horário fixo e costuma não incluir dieta. A consultoria online fica no meio: plano individual, acompanhamento constante e flexibilidade de horário e lugar.\n\n## Como funciona no Nelson Neto Team\n\nNa nossa consultoria, a avaliação é por videochamada, o treino fica no MFIT Personal e a dieta no Dietbox. O suporte é diário pelo WhatsApp, o check-in é semanal e a execução é corrigida por vídeo. Veja os detalhes na página da [consultoria online de treino e dieta](consultoria-online-treino-e-dieta/)."
+    },
+    {
+      "slug": "quanto-custa-personal-trainer-online",
+      "titulo": "Quanto custa um personal trainer online e o que vem no preço",
+      "descricao": "O que influencia o preço de um personal trainer online, o que deve vir na mensalidade e como comparar planos mensais, trimestrais e anuais.",
+      "data": "2026-12-04",
+      "autor": "Equipe Nelson Neto Team",
+      "tema": "Consultoria",
+      "foto": "assets/img/fotos/nelson",
+      "conteudo": "Antes de comparar preços de personal online, vale comparar o que cada um entrega. Dois serviços com o mesmo valor podem ter acompanhamentos completamente diferentes.\n\n## O que influencia o preço\n\n- **Quem está no time**: só personal, ou personal e nutricionista? Há médico e psicólogo disponíveis?\n- **Frequência do acompanhamento**: check-in semanal, mensal ou nenhum.\n- **Tipo de suporte**: individual ou em grupo, com prazo de resposta definido ou não.\n- **Duração do plano**: planos mais longos costumam ter valor mensal menor.\n\n## O que deve vir na mensalidade\n\nUm bom serviço de personal online inclui pelo menos avaliação inicial, treino individual, canal direto para dúvidas, check-in regular e ajustes conforme a evolução. Se o objetivo envolve alimentação, o plano alimentar deve ser feito por nutricionista.\n\n## Mensal ou plano longo?\n\nO plano mensal é bom para testar, mas mudança de composição corporal acontece ao longo de meses. Nos planos longos, além do valor menor por mês, o treino e a dieta costumam ser renovados com mais frequência.\n\n## Os valores do Nelson Neto Team\n\nNa nossa consultoria, todos os planos incluem treino com personal, dieta com nutricionista, suporte diário no WhatsApp, check-in semanal e correção de execução por vídeo. O plano mensal custa R$ 400, o trimestral 3x de R$ 300, o semestral 6x de R$ 250 e o anual 12x de R$ 180. Veja a tabela completa em [planos e valores](consultoria-online-treino-e-dieta/#planos)."
+    },
+    {
+      "slug": "treino-em-casa-com-pouco-equipamento",
+      "titulo": "Treino em casa com pouco equipamento: como evoluir",
+      "descricao": "Como fazer o treino em casa evoluir mesmo com poucos pesos: progressão por repetições, tempo de execução, pausas e variações. Dicas do personal.",
+      "data": "2026-12-04",
+      "autor": "Equipe Nelson Neto Team",
+      "tema": "Treino",
+      "foto": "assets/img/fotos/nelson-hero",
+      "conteudo": "O maior problema do treino em casa não é a falta de equipamento. É a falta de progressão. Quando o treino fica igual por semanas, o corpo se adapta e o resultado para.\n\n## Como progredir sem comprar mais peso\n\n- **Mais repetições**: com a mesma carga, aumente as repetições aos poucos antes de dificultar o exercício.\n- **Tempo de execução**: descer em três ou quatro segundos aumenta o tempo do músculo sob tensão.\n- **Pausas**: segurar um ou dois segundos na parte mais difícil do movimento torna o exercício mais exigente.\n- **Variações unilaterais**: trocar o agachamento por afundo ou agachamento búlgaro dobra a carga em cada perna.\n- **Menos descanso**: reduzir o intervalo entre séries também é uma forma de progredir.\n\n## Organize a semana\n\nTrês a quatro treinos de 40 a 60 minutos, bem distribuídos, rendem mais que treinos longos e irregulares. O importante é a constância.\n\n## Cuide da execução\n\nSem ninguém ao lado, é fácil compensar o movimento com outra parte do corpo. Gravar o exercício e rever o vídeo ajuda. Na consultoria, você envia o vídeo e a equipe corrige.\n\n## Quando procurar acompanhamento\n\nSe você tem lesão, dor durante o exercício ou está parado há semanas sem evolução, vale ter um profissional montando e ajustando o treino. Saiba como funciona o [personal online para treino em casa](personal-online-treino-em-casa/)."
+    },
+    {
+      "slug": "treino-e-dieta-morando-fora-do-brasil",
+      "titulo": "Morando fora do Brasil: como manter treino e dieta",
+      "descricao": "Mudou de país e perdeu o ritmo? Veja como adaptar treino e alimentação no exterior, lidar com o fuso e manter o acompanhamento em português.",
+      "data": "2026-12-04",
+      "autor": "Equipe Nelson Neto Team",
+      "tema": "Exterior",
+      "foto": "assets/img/fotos/plano-alimentar",
+      "conteudo": "Mudar de país mexe com a rotina inteira: horário de trabalho, clima, mercado e academia. Não é raro quem treinava bem no Brasil perder o ritmo nos primeiros meses fora.\n\n## Adapte a alimentação ao mercado local\n\nTentar reproduzir exatamente a comida do Brasil costuma sair caro e frustrar. O melhor caminho é montar a alimentação com o que o mercado local oferece, mantendo o que importa para o seu objetivo. Uma nutricionista consegue fazer essa troca sem perder o equilíbrio do plano.\n\n## Use a academia que você tem\n\nAcademias variam muito de país para país. Em vez de procurar a academia perfeita, ajuste o treino ao equipamento disponível perto de casa ou do trabalho. A constância vale mais que o equipamento ideal.\n\n## Fuso horário a seu favor\n\nCom acompanhamento online, você envia registros e dúvidas no seu horário e recebe a resposta depois. Não é preciso marcar aula nem sincronizar agenda.\n\n## Atendimento em português\n\nFalar de dor, lesão, fome e ansiedade fica mais fácil na sua língua. Esse é um dos motivos pelos quais muitos brasileiros no exterior preferem acompanhamento com profissionais do Brasil.\n\nO Nelson Neto Team já atende alunos na Inglaterra, Irlanda, Espanha, Áustria, Estados Unidos e Canadá. Veja como funciona o [personal e nutricionista online para brasileiros no exterior](personal-trainer-online-exterior/)."
+    }
+  ],
+  "recursos": {
+    "aviso": {
+      "ativo": false,
+      "texto": "",
+      "link": ""
+    },
+    "whatsappFlutuante": true
+  }
+}

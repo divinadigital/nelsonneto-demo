@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Segurança: só scripts do próprio site; conexões com o site e com a API do GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Nelson Neto Team</title>
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/admin.css?v=1">
+<script src="../assets/js/admin.js?v=1" defer></script>
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../"><img src="../assets/img/logo.webp" alt="" width="793" height="392"><span>Painel</span></a>
+  <span class="modo" id="modo" hidden></span>
+  <div class="barra-acoes">
+    <a class="btn" href="../" target="_blank" rel="noopener">Ver site</a>
+    <button class="btn" id="sair" type="button" hidden>Sair</button>
+  </div>
+</header>
+
+<main id="entrada" class="entrada">
+  <h1>Editar o site</h1>
+  <p class="sub">Textos, preços, equipe, fotos, perguntas e artigos do blog. Escolha como salvar.</p>
+  <div class="opcoes">
+    <button class="opcao" type="button" id="op-local" hidden>
+      <b>Neste computador</b>
+      <span>Salva na pasta do site e gera as páginas na hora (servidor local ligado).</span>
+    </button>
+    <button class="opcao" type="button" id="op-github">
+      <b>Publicar no site (GitHub)</b>
+      <span>Com a chave de acesso do GitHub. As páginas são geradas e entram no ar em 1 a 2 minutos.</span>
+    </button>
+  </div>
+
+  <form class="cartao" id="form-github" hidden autocomplete="off">
+    <div class="grade2">
+      <div class="campo"><label for="repo">Repositório</label><input id="repo" type="text" value="divinadigital/nelsonneto-demo" spellcheck="false"></div>
+      <div class="campo"><label for="token">Chave de acesso (token)</label><input id="token" type="password" placeholder="github_pat_…" spellcheck="false" autocomplete="off"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="lembrar"> Lembrar neste navegador</label>
+    <div class="linha"><button class="btn btn-pri" type="submit">Entrar</button><span class="status" id="st-entrar" aria-live="polite"></span></div>
+    <details class="ajuda">
+      <summary>Como criar a chave (uma vez só)</summary>
+      <ol>
+        <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+        <li>Em <i>Repository access</i>, escolha <b>Only select repositories</b> e o repositório do site</li>
+        <li>Em <i>Permissions → Repository</i>, coloque <b>Contents: Read and write</b></li>
+        <li>Defina uma validade, gere a chave e cole aqui</li>
+      </ol>
+      <p>Use "Lembrar" só em computador seu. A chave fica apenas neste navegador.</p>
+    </details>
+  </form>
+</main>
+
+<div id="painel" class="painel" hidden>
+  <nav class="lateral" id="lateral" aria-label="Seções do painel"></nav>
+  <main class="conteudo" id="conteudo"></main>
+</div>
+
+<div class="rodape-salvar" id="rodape-salvar">
+  <span class="status" id="st-salvar" aria-live="polite">Nenhuma alteração</span>
+  <div class="linha">
+    <button class="btn" type="button" id="desfazer">Descartar</button>
+    <button class="btn btn-pri" type="button" id="salvar">Salvar</button>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

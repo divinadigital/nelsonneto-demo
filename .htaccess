@@ -1,0 +1,53 @@
+# Para a Hostinger (Apache). No GitHub Pages este arquivo é ignorado.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 400 /400.html
+ErrorDocument 401 /401.html
+ErrorDocument 403 /403.html
+ErrorDocument 404 /404.html
+ErrorDocument 410 /410.html
+ErrorDocument 500 /500.html
+ErrorDocument 503 /503.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # https e sem www (um endereço só para o Google)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://nelsonnetoteam.com.br%{REQUEST_URI} [R=301,L]
+  # Manutenção: crie um arquivo vazio chamado MANUTENCAO na raiz para mostrar a página 503.
+  RewriteCond %{DOCUMENT_ROOT}/MANUTENCAO -f
+  RewriteCond %{REQUEST_URI} !^/(503\.html|assets/|admin/)
+  RewriteRule ^ - [R=503,L]
+  # index.html no endereço vira a pasta (evita conteúdo duplicado)
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+  # pasta sem barra no fim ganha a barra
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(webp|png|jpe?g|svg|woff2|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "public, max-age=600, must-revalidate"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/admin/#">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/xml application/xml application/rss+xml text/plain image/svg+xml application/manifest+json
+</IfModule>
+AddType application/manifest+json .webmanifest

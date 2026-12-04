@@ -505,6 +505,9 @@ def pagina(caminho, titulo, descricao, corpo, atual='', ld=None, og_img=None, ti
 <link rel="manifest" href="{u('site.webmanifest')}">
 <link rel="alternate" type="application/rss+xml" title="Blog do {e(D['site']['nome'])}" href="{u('feed.xml')}">
 <link rel="preload" href="{u('assets/fonts/posterama-2001-700.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700..800&display=swap">
 <link rel="preload" href="{u('assets/fonts/dm-sans-400.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{u('assets/css/site.css')}?v={VERSAO}">
 <script src="{u('assets/js/boot.js')}?v={VERSAO}"></script>
@@ -819,6 +822,9 @@ def p_bio():
 <link rel="icon" href="{u('assets/img/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="{u('assets/img/apple-touch-icon.png')}">
 <link rel="preload" href="{u('assets/fonts/posterama-2001-700.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700..800&display=swap">
 <link rel="stylesheet" href="{u('assets/css/bio.css')}?v={VERSAO}">
 <script src="{u('assets/js/bio.js')}?v={VERSAO}" defer></script>
 {medicao}

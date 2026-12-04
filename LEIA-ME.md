@@ -74,5 +74,5 @@ Para o painel publicar direto na Hostinger, ligue o deploy por Git da Hostinger 
 - Os 4 artigos do blog foram escritos como ponto de partida: revisar com o Nelson e a Ana Laura (nutrição).
 - Avaliações: atualizar a lista de vez em quando no painel (copiar do Google Maps).
 - Link da bio: colocar `https://nelsonnetoteam.com.br/bio/` no Instagram (os cliques chegam no Analytics como instagram / bio).
-- A fonte Posterama 2001 é comercial (Monotype); já era usada no site antigo. Confirmar que a licença cobre o site.
+- Títulos: Archivo Expanded (grátis, Google Fonts). A Posterama 2001 (comercial, Monotype, do site antigo) ficou só nos detalhes: selos e rótulos. Confirmar que a licença dela cobre o site.
 - Fotos: há poucas imagens de treino/comida; fotos novas da equipe e de alunos (com autorização) deixam as páginas mais fortes.

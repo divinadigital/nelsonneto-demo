@@ -953,6 +953,8 @@ def main():
         gravar(f'blog/{p["slug"]}/', p_post(p))
     for cod, (t, x) in ERROS.items():
         gravar(f'{cod}.html', p_erro(cod, t, x))
+        # cópia para visualizar: o GitHub Pages reserva /400.html e /503.html e mostra as páginas dele
+        gravar(f'erros/{cod}.html', p_erro(cod, t, x))
     ult = max([p.get('atualizado') or p['data'] for p in D['posts']] + [HOJE])
     urls = [('', HOJE), ('consultoria-online-treino-e-dieta/', HOJE)] + [(o['slug'] + '/', HOJE) for o in D['objetivos']] + \
            [('equipe/', HOJE), ('blog/', ult)] + [(f'blog/{p["slug"]}/', p.get('atualizado') or p['data']) for p in D['posts']]

@@ -358,7 +358,7 @@
     var w = el('div', { class: 'cartao' });
     var cods = [['400', 'Pedido inválido'], ['401', 'Acesso restrito'], ['403', 'Acesso negado'], ['404', 'Página não encontrada'], ['410', 'Página removida'], ['500', 'Erro no servidor'], ['503', 'Manutenção']];
     var ul = el('ul', { class: 'erros' });
-    cods.forEach(function (c) { var li = el('li'); li.appendChild(el('b', { text: c[0] })); li.appendChild(el('span', { text: c[1] })); li.appendChild(el('a', { href: '../' + c[0] + '.html', target: '_blank', rel: 'noopener', text: 'Ver página' })); ul.appendChild(li); });
+    cods.forEach(function (c) { var li = el('li'); li.appendChild(el('b', { text: c[0] })); li.appendChild(el('span', { text: c[1] })); li.appendChild(el('a', { href: '../erros/' + c[0] + '.html', target: '_blank', rel: 'noopener', text: 'Ver página' })); ul.appendChild(li); });
     w.appendChild(ul);
     w.appendChild(el('p', { class: 'sub' }, 'No GitHub Pages o 404 aparece sozinho em qualquer endereço que não existe. Na Hostinger, o arquivo <code>.htaccess</code> liga todas. Para colocar o site em manutenção na Hostinger, crie um arquivo vazio chamado <code>MANUTENCAO</code> na pasta do site.'));
     return w;

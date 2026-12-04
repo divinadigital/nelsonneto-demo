@@ -16,7 +16,7 @@ img { display: block; max-width: 100%; height: auto; }
 .bio-cab { text-align: center; }
 .avatar { position: relative; width: 112px; height: 112px; margin: 0 auto 16px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #2C4A41, #111); }
 .avatar-foto { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 30%, #3A6B5C, #142019 75%); }
-.avatar-foto img { position: absolute; left: 0; top: 29px; width: 100%; transform-origin: 50% 19%; transform: scale(2.3); }
+.avatar-foto img { position: absolute; left: 0; top: 16px; width: 100%; transform-origin: 50% 19%; transform: scale(2.15); }
 .avatar-anel { position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(from 0deg, var(--verde-cla), transparent 30%, var(--verde) 55%, transparent 80%, var(--verde-cla)); animation: gira 6s linear infinite;
   -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); }
 @keyframes gira { to { transform: rotate(360deg); } }

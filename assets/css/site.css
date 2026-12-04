@@ -247,7 +247,7 @@ em { font-style: normal; color: var(--verde-cla); }
 .google-nota a { color: var(--verde-cla); }
 
 /* lightbox (cresce a partir da foto) */
-.lightbox { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(0,0,0,.88); backdrop-filter: blur(6px); padding: 24px; opacity: 0; transition: opacity .3s; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(0,0,0,.88); backdrop-filter: blur(6px); padding: 24px; opacity: 0; transition: opacity .3s; }
 .lightbox.aberto { opacity: 1; }
 .lightbox img { max-height: 88vh; width: auto; border-radius: 14px; transition: transform .45s var(--ease); }
 .lb-fechar { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--linha-2); background: var(--preto-3); color: #fff; font-size: 1.6rem; cursor: pointer; }

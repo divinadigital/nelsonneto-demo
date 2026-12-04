@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Proposta · Novo site Nelson Neto Team · Divina Digital</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700..800&display=swap">
+<style>
+@font-face { font-family: 'Posterama'; src: url(../../assets/fonts/posterama-2001-700.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'DM Sans'; src: url(../../assets/fonts/dm-sans-400.woff2) format('woff2'); font-weight: 400; }
+@font-face { font-family: 'DM Sans'; src: url(../../assets/fonts/dm-sans-700.woff2) format('woff2'); font-weight: 700; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 10.2pt/1.55 'DM Sans', sans-serif; color: #E8E8E8; background: #0B0B0B; }
+a { color: #8FCDB9; text-decoration: none; border-bottom: 1px solid rgba(143,205,185,.35); }
+.pg { width: 210mm; height: 297mm; padding: 17mm 16mm 18mm; position: relative; overflow: hidden; page-break-after: always; background: #0B0B0B; }
+.pg:last-child { page-break-after: auto; }
+.pg::before { content: 'NELSON NETO TEAM · PROPOSTA DE SITE'; position: absolute; left: 16mm; bottom: 9mm; font: 700 6.8pt 'Posterama'; letter-spacing: .22em; color: #4A4A4A; }
+.pg::after { content: 'DIVINA DIGITAL · ' attr(data-n); position: absolute; right: 16mm; bottom: 9mm; font: 700 6.8pt 'Posterama'; letter-spacing: .22em; color: #4A4A4A; }
+h1, h2, h3 { font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; text-transform: uppercase; margin: 0 0 .4em; line-height: 1.02; letter-spacing: -.01em; }
+h1 { font-size: 30pt; } h2 { font-size: 18pt; margin-bottom: 6mm; } h3 { font-size: 9.6pt; margin-bottom: .45em; letter-spacing: 0; }
+em { font-style: normal; color: #7DBBA9; }
+.selo { font: 700 7.2pt 'Posterama'; letter-spacing: .22em; text-transform: uppercase; color: #7DBBA9; margin: 0 0 3.5mm; display: flex; align-items: center; gap: 3mm; }
+.selo::before { content: ''; width: 8mm; height: 1.5px; background: currentColor; }
+p { margin: 0 0 3mm; }
+.lead { font-size: 11.5pt; color: #CFCFCF; max-width: 160mm; }
+img.shot { width: 100%; display: block; border-radius: 3mm; border: 1px solid rgba(255,255,255,.12); }
+.cap { font-size: 7.8pt; color: #8A8A8A; margin-top: 1.5mm; }
+.cartao { background: #151515; border: 1px solid rgba(255,255,255,.09); border-radius: 3mm; padding: 4mm; }
+.cartao p { color: #BDBDBD; font-size: 8.6pt; line-height: 1.45; margin: 0; }
+.grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.grade3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.num { font: 800 19pt/1 'Archivo'; font-stretch: 125%; color: #fff; display: block; margin-bottom: 2mm; }
+.num small { display: block; font: 700 7pt 'Posterama'; letter-spacing: .14em; color: #7DBBA9; margin-top: 2mm; text-transform: uppercase; }
+ul.lista { margin: 0; padding: 0; list-style: none; display: grid; gap: 2.2mm; }
+ul.lista li { padding-left: 5mm; position: relative; color: #D4D4D4; }
+ul.lista li::before { content: ''; position: absolute; left: 0; top: 2mm; width: 2mm; height: 2mm; border-radius: 50%; background: #4E8B7A; }
+ul.lista b { color: #fff; }
+.check li::before { background: none; border: 1.5px solid #7DBBA9; border-radius: .8mm; width: 2.6mm; height: 2.6mm; top: 1.5mm; }
+
+/* capa */
+.capa { padding: 0; display: flex; flex-direction: column; background: radial-gradient(140mm 110mm at 88% -5%, rgba(78,139,122,.5), transparent 70%), radial-gradient(90mm 80mm at -10% 100%, rgba(78,139,122,.22), transparent 70%), #0B0B0B; }
+.capa-topo { padding: 20mm 16mm 0; }
+.capa-marcas { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20mm; }
+.capa-marcas img { width: 44mm; }
+.capa-marcas span { font: 700 7pt 'Posterama'; letter-spacing: .22em; color: #9A9A9A; text-transform: uppercase; text-align: right; line-height: 1.7; }
+.capa h1 { font-size: 34pt; max-width: 170mm; }
+.capa .meta { display: flex; gap: 8mm; margin-top: 7mm; font-size: 8.8pt; color: #A3A3A3; }
+.capa .meta b { display: block; font: 700 6.8pt 'Posterama'; letter-spacing: .18em; text-transform: uppercase; color: #7DBBA9; margin-bottom: 1mm; }
+.capa .shot { margin: 11mm 16mm 0; width: auto; box-shadow: 0 20mm 40mm -14mm rgba(0,0,0,.9); }
+.capa .botao { display: inline-flex; margin-top: 7mm; padding: 3mm 6mm; border-radius: 99px; background: #447D6D; color: #fff; border: 0; font: 700 7.6pt 'Posterama'; letter-spacing: .14em; text-transform: uppercase; }
+
+/* comparação */
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 8.3pt; line-height: 1.4; border: 1px solid rgba(255,255,255,.1); border-radius: 3mm; overflow: hidden; }
+th, td { text-align: left; padding: 2.3mm 3mm; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+tr:last-child > * { border-bottom: 0; }
+thead th { font: 700 6.8pt 'Posterama'; letter-spacing: .16em; text-transform: uppercase; color: #9A9A9A; background: #141414; }
+thead th:nth-child(3) { color: #9FD3C3; background: rgba(78,139,122,.28); }
+tbody th { color: #fff; width: 34mm; background: #111; font-weight: 700; }
+td:nth-child(2) { color: #9A9A9A; width: 52mm; }
+td:nth-child(3) { color: #F2F2F2; background: rgba(78,139,122,.12); }
+.x { color: #D98C8C; font-weight: 700; } .v { color: #8FCDB9; font-weight: 700; }
+
+.impacto { margin-top: 3mm; padding: 3mm 4mm; border-left: 2px solid #4E8B7A; background: rgba(78,139,122,.1); border-radius: 0 2mm 2mm 0; font-size: 9pt; color: #D9EDE6; }
+.impacto b { color: #fff; }
+.entrega { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 6mm; }
+.entrega .cartao img { width: 100%; border-radius: 2mm; margin-bottom: 3mm; border: 1px solid rgba(255,255,255,.08); aspect-ratio: 16/8.6; object-fit: cover; object-position: top; }
+
+/* links de teste */
+.links { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+.lk { display: block; padding: 3mm 3.5mm; border-radius: 2.5mm; background: #151515; border: 1px solid rgba(255,255,255,.09); }
+.lk b { display: block; color: #fff; font-size: 9pt; }
+.lk a { font-size: 7.8pt; }
+.erros { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2mm; }
+.erros a { display: block; text-align: center; padding: 3mm 0 2.5mm; border-radius: 2mm; background: #151515; border: 1px solid rgba(125,187,169,.3); font: 800 12pt/1 'Archivo'; font-stretch: 125%; color: #fff; }
+.erros a small { display: block; margin-top: 1.4mm; font: 400 6.4pt 'DM Sans'; color: #8A8A8A; }
+.login { display: grid; grid-template-columns: 1.15fr .85fr; gap: 5mm; align-items: center; padding: 5mm; border-radius: 3mm; background: linear-gradient(135deg, rgba(78,139,122,.28), rgba(78,139,122,.06)); border: 1px solid rgba(125,187,169,.4); }
+.cred { display: grid; grid-template-columns: auto 1fr; gap: 1.6mm 4mm; font-size: 9.5pt; margin: 3mm 0 0; }
+.cred dt { font: 700 6.8pt/2 'Posterama'; letter-spacing: .16em; text-transform: uppercase; color: #9FD3C3; }
+.cred dd { margin: 0; font-family: Consolas, monospace; color: #fff; font-size: 10.5pt; }
+
+/* investimento */
+.preco { display: grid; grid-template-columns: 1.05fr .95fr; gap: 6mm; align-items: stretch; }
+.valor { padding: 8mm 7mm; border-radius: 4mm; background: radial-gradient(90mm 70mm at 100% 0, rgba(125,187,169,.35), transparent 70%), linear-gradient(160deg, #1D2E29, #121614); border: 1px solid rgba(125,187,169,.45); position: relative; overflow: hidden; }
+.valor .de { font-size: 8.6pt; color: #A3A3A3; }
+.valor .rs { font: 800 44pt/1 'Archivo'; font-stretch: 125%; color: #fff; letter-spacing: -.02em; margin: 3mm 0 1mm; }
+.valor .rs small { font-size: 15pt; vertical-align: top; margin-right: 1.5mm; position: relative; top: 2.2mm; }
+.valor .cond { font-size: 9pt; color: #D4D4D4; margin-top: 4mm; }
+.valor .cond b { color: #fff; }
+.valor hr { border: 0; border-top: 1px solid rgba(255,255,255,.12); margin: 5mm 0; }
+.retorno { display: grid; gap: 3mm; }
+.retorno .cartao b.big { display: block; font: 800 15pt/1.05 'Archivo'; font-stretch: 125%; color: #fff; margin-bottom: 1.5mm; }
+.passos { counter-reset: p; display: grid; gap: 3mm; margin: 0; padding: 0; list-style: none; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; }
+.passos li::before { content: counter(p, decimal-leading-zero); display: grid; place-items: center; width: 9mm; height: 9mm; border-radius: 50%; background: #447D6D; color: #fff; font: 800 8pt 'Archivo'; font-stretch: 125%; }
+.passos b { color: #fff; display: block; }
+.passos span { color: #BDBDBD; font-size: 9pt; }
+.fim { margin-top: 8mm; padding: 6mm; border-radius: 3mm; text-align: center; background: radial-gradient(80mm 50mm at 50% 0, rgba(78,139,122,.35), transparent 70%), #121212; border: 1px solid rgba(125,187,169,.3); }
+.fim h2 { margin-bottom: 3mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. capa -->
+<section class="pg capa" data-n="01">
+  <div class="capa-topo">
+    <div class="capa-marcas"><img src="../../assets/img/logo.webp" alt="Nelson Neto Team"><span>Proposta comercial<br>Preparada por Divina Digital</span></div>
+    <p class="selo">Novo site · nelsonnetoteam.com.br</p>
+    <h1>Um site à altura de <em>quem trabalha com resultados.</em></h1>
+    <p class="lead">Mais portas de entrada no Google, mais confiança em quem chega e menos cliques até a conversa no WhatsApp. O site já está pronto para você testar.</p>
+    <div class="meta">
+      <div><b>Validade</b>19 de dezembro de 2026</div>
+    </div>
+    <a class="botao" href="https://divinadigital.github.io/nelsonneto-demo/">Abrir o site novo →</a>
+  </div>
+  <img class="shot" src="prints/pc.png" alt="">
+</section>
+
+<!-- 2. diagnóstico -->
+<section class="pg" data-n="02">
+  <p class="selo">Ponto de partida</p>
+  <h2>O site de hoje trabalha <em>menos do que a sua marca.</em></h2>
+  <p class="lead">O Nelson tem nota 5,0 no Google com 112 avaliações, mais de 500 alunos e uma equipe com personal, nutricionista, médico e psicóloga. O <a href="https://nelsonnetoteam.com.br/">site atual</a> mostra pouco disso: duas páginas, nenhuma avaliação, preços diferentes em cada página e nada que o Google consiga indicar para quem busca um objetivo específico.</p>
+  <div class="grade3" style="margin-top:7mm">
+    <div class="cartao"><span class="num">2 → 14<small>páginas</small></span><p>Hoje são a inicial e a consultoria. O novo tem uma página por objetivo, equipe, blog com artigos e link da bio.</p></div>
+    <div class="cartao"><span class="num">490 → 85 KB<small>código da inicial</small></span><p>Página mais leve abre mais rápido no 4G, e velocidade conta pontos no Google.</p></div>
+    <div class="cartao"><span class="num">3,8 → 1,9 MB<small>peso ao abrir</small></span><p>Metade do peso, mesmo com mais fotos, animações e avaliações.</p></div>
+    <div class="cartao"><span class="num">0 → 36<small>avaliações no site</small></span><p>Avaliações reais do Google, com nome, data e filtro por assunto.</p></div>
+    <div class="cartao"><span class="num">1 → 7<small>páginas de erro</small></span><p>A de hoje é a genérica da hospedagem, em inglês. As novas são da marca e devolvem a visita à consultoria.</p></div>
+    <div class="cartao"><span class="num">0 → 1<small>painel de edição</small></span><p>Preços, textos, equipe, avaliações e artigos sem depender de programador.</p></div>
+  </div>
+  <div class="grade2" style="margin-top:8mm">
+    <div><img class="shot" src="../portfolio/prints/antigo-pc.png" alt=""><p class="cap">Site de hoje.</p></div>
+    <div><img class="shot" src="prints/pc.png" alt=""><p class="cap">Site novo: mesma identidade, outro acabamento.</p></div>
+  </div>
+</section>
+
+<!-- 3. diferenças -->
+<section class="pg" data-n="03">
+  <p class="selo">Hoje × novo</p>
+  <h2>As principais diferenças</h2>
+  <table>
+    <thead><tr><th>Ponto</th><th>Site de hoje</th><th>Site novo</th></tr></thead>
+    <tbody>
+      <tr><th>Google</th><td><span class="x">✕</span> Duas páginas, sem marcação para o Google</td><td><span class="v">✓</span> 14 páginas, cada uma com título e descrição próprios. Empresa, planos, equipe, perguntas e artigos marcados no padrão que o Google lê (schema.org), com mapa do site</td></tr>
+      <tr><th>Busca por objetivo</th><td><span class="x">✕</span> Nenhuma página específica</td><td><span class="v">✓</span> Emagrecimento, hipertrofia, treino em casa e brasileiros no exterior, cada uma com texto, perguntas e avaliações do assunto</td></tr>
+      <tr><th>Conteúdo</th><td><span class="x">✕</span> Sem blog</td><td><span class="v">✓</span> Blog com 4 artigos, filtro por tema e índice para buscas com IA</td></tr>
+      <tr><th>Preços</th><td><span class="x">✕</span> Valores diferentes em cada página</td><td><span class="v">✓</span> Tabela única, com o desconto em % e a economia em R$ calculados sozinhos. O plano anual aparece como a escolha óbvia</td></tr>
+      <tr><th>Prova social</th><td><span class="x">✕</span> Nenhuma avaliação no site</td><td><span class="v">✓</span> 36 avaliações reais do Google, filtráveis por assunto, e resultados de alunos em órbita</td></tr>
+      <tr><th>Equipe</th><td>Pouco destaque</td><td><span class="v">✓</span> Página própria com registro profissional (CREF, CRN, CRM, CRP), algo que o Google valoriza em saúde</td></tr>
+      <tr><th>WhatsApp</th><td>Botões no topo e no fim</td><td><span class="v">✓</span> Chamadas no topo, no meio e no fim, botão por plano, mensagem pronta e montador de mensagem em 3 toques</td></tr>
+      <tr><th>Instagram</th><td>Link direto para o site</td><td><span class="v">✓</span> Página de links própria (/bio/), com status "equipe atendendo agora" e cliques medidos</td></tr>
+      <tr><th>Celular</th><td>Adaptado</td><td><span class="v">✓</span> Testado em 9 larguras de tela, de 320 a 1920 px, sem nada vazando. Comparação vira cartões no celular</td></tr>
+      <tr><th>Visual</th><td>Página simples</td><td><span class="v">✓</span> Abertura com a logo se montando, palco com movimento atrás do Nelson, método em ciclo animado e banners com movimento</td></tr>
+      <tr><th>Erros</th><td><span class="x">✕</span> Página genérica da hospedagem, em inglês</td><td><span class="v">✓</span> 7 páginas de erro da marca (400 a 503), com atalhos de volta para a consultoria</td></tr>
+      <tr><th>Edição</th><td><span class="x">✕</span> Depende de programador</td><td><span class="v">✓</span> Painel com login: preços, textos, fotos, avaliações, artigos e conferência de SEO</td></tr>
+      <tr><th>Medição</th><td>Google Tag Manager e Clarity</td><td><span class="v">✓</span> Os mesmos códigos, carregados depois da página (não atrasam a abertura), com evento em cada botão</td></tr>
+      <tr><th>Acessibilidade</th><td>Sem cuidado específico</td><td><span class="v">✓</span> Contraste conferido, navegação por teclado, áreas de toque maiores e respeito a quem desliga animações</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 4. entregas -->
+<section class="pg" data-n="04">
+  <p class="selo">O que você recebe</p>
+  <h2>Feito para <em>vender a consultoria</em></h2>
+  <div class="entrega">
+    <div class="cartao"><img src="prints/planos.png" alt=""><h3>Planos que vendem o anual</h3><p>Selos de desconto (-25%, -37,5% e -55%), economia em reais e "Melhor valor" no anual. Se o preço mudar no painel, tudo se recalcula.</p></div>
+    <div class="cartao"><img src="prints/avaliacoes.png" alt=""><h3>Avaliações reais com filtro</h3><p>Quem quer emagrecer toca em "Emagrecimento" e lê só quem emagreceu. Nas páginas de objetivo, o filtro já abre no assunto certo.</p></div>
+    <div class="cartao"><img src="prints/metodo.png" alt=""><h3>Método explicado como ciclo</h3><p>As quatro etapas giram sozinhas a cada 3,5 segundos e mostram que o acompanhamento recomeça todo mês.</p></div>
+    <div class="cartao"><img src="prints/equipe.png" alt=""><h3>Equipe que conversa entre si</h3><p>Os quatro profissionais em órbita em volta da marca, com registro profissional e página própria.</p></div>
+    <div class="cartao"><img src="prints/objetivo.png" alt=""><h3>Uma página por objetivo</h3><p>Emagrecimento, hipertrofia, treino em casa e exterior: portas de entrada para quem busca exatamente isso.</p></div>
+    <div class="cartao"><img src="prints/blog.png" alt=""><h3>Blog que atrai visitas</h3><p>Artigos que respondem dúvidas reais, como "quanto custa um personal online?", e levam ao WhatsApp.</p></div>
+  </div>
+</section>
+
+<!-- 5. teste -->
+<section class="pg" data-n="05">
+  <p class="selo">Teste você mesmo</p>
+  <h2>Tudo pronto, <em>é só clicar</em></h2>
+  <p class="lead" style="margin-bottom:5mm">Os links abaixo abrem a versão de demonstração, que fica fora do Google até a aprovação.</p>
+  <div class="links">
+    <div class="lk"><b>Página inicial</b><a href="https://divinadigital.github.io/nelsonneto-demo/">divinadigital.github.io/nelsonneto-demo</a></div>
+    <div class="lk"><b>Consultoria e comparação</b><a href="https://divinadigital.github.io/nelsonneto-demo/consultoria-online-treino-e-dieta/">/consultoria-online-treino-e-dieta</a></div>
+    <div class="lk"><b>Emagrecimento</b><a href="https://divinadigital.github.io/nelsonneto-demo/consultoria-online-emagrecimento/">/consultoria-online-emagrecimento</a></div>
+    <div class="lk"><b>Hipertrofia</b><a href="https://divinadigital.github.io/nelsonneto-demo/consultoria-online-hipertrofia/">/consultoria-online-hipertrofia</a></div>
+    <div class="lk"><b>Treino em casa</b><a href="https://divinadigital.github.io/nelsonneto-demo/personal-online-treino-em-casa/">/personal-online-treino-em-casa</a></div>
+    <div class="lk"><b>Brasileiros no exterior</b><a href="https://divinadigital.github.io/nelsonneto-demo/personal-trainer-online-exterior/">/personal-trainer-online-exterior</a></div>
+    <div class="lk"><b>Equipe</b><a href="https://divinadigital.github.io/nelsonneto-demo/equipe/">/equipe</a></div>
+    <div class="lk"><b>Blog</b><a href="https://divinadigital.github.io/nelsonneto-demo/blog/">/blog</a></div>
+    <div class="lk"><b>Link da bio do Instagram</b><a href="https://divinadigital.github.io/nelsonneto-demo/bio/">/bio</a></div>
+    <div class="lk"><b>Site de hoje (para comparar)</b><a href="https://nelsonnetoteam.com.br/">nelsonnetoteam.com.br</a></div>
+  </div>
+
+  <h3 style="margin-top:7mm">Páginas de erro</h3>
+  <div class="erros">
+    <a href="https://divinadigital.github.io/nelsonneto-demo/erros/400.html">400<small>pedido inválido</small></a>
+    <a href="https://divinadigital.github.io/nelsonneto-demo/erros/401.html">401<small>sem login</small></a>
+    <a href="https://divinadigital.github.io/nelsonneto-demo/erros/403.html">403<small>acesso negado</small></a>
+    <a href="https://divinadigital.github.io/nelsonneto-demo/erros/404.html">404<small>não encontrada</small></a>
+    <a href="https://divinadigital.github.io/nelsonneto-demo/erros/410.html">410<small>removida</small></a>
+    <a href="https://divinadigital.github.io/nelsonneto-demo/erros/500.html">500<small>erro interno</small></a>
+    <a href="https://divinadigital.github.io/nelsonneto-demo/erros/503.html">503<small>manutenção</small></a>
+  </div>
+
+  <div class="login" style="margin-top:7mm">
+    <div>
+      <h3>Painel de edição: login de teste</h3>
+      <p style="font-size:9pt;color:#D4D4D4">Abra <a href="https://divinadigital.github.io/nelsonneto-demo/admin/">divinadigital.github.io/nelsonneto-demo/admin</a>, toque em <b>"Testar o painel (demonstração)"</b> e entre com:</p>
+      <dl class="cred"><dt>Usuário</dt><dd>demo</dd><dt>Senha</dt><dd>nelson2026</dd></dl>
+      <p style="font-size:8pt;color:#A3A3A3;margin:3mm 0 0">Mude preços, textos e fotos à vontade: na demonstração nada vai para o site. Na entrega, o acesso é com chave própria e segura.</p>
+    </div>
+    <img class="shot" src="prints/admin-painel.png" alt="">
+  </div>
+</section>
+
+<!-- 6. investimento -->
+<section class="pg" data-n="06">
+  <p class="selo">Investimento</p>
+  <h2>Um valor que se paga com <em>dois alunos.</em></h2>
+  <div class="preco">
+    <div class="valor">
+      <span class="de">Projeto completo, pronto e publicado</span>
+      <div class="rs"><small>R$</small>4.000</div>
+      <span class="de">pagamento único, sem mensalidade da Divina Digital</span>
+      <hr>
+      <div class="cond"><b>50% na aprovação</b> (R$ 2.000) e <b>50% na publicação</b> (R$ 2.000), via PIX.<br>Ou em até <b>4x de R$ 1.000</b>.</div>
+      <hr>
+      <ul class="lista check">
+        <li>Site completo com 14 páginas, blog e link da bio</li>
+        <li>Painel de edição com login próprio</li>
+        <li>7 páginas de erro da marca</li>
+        <li>Publicação na Hostinger com o domínio atual</li>
+        <li>Mapa do site enviado ao Google Search Console</li>
+        <li>Medição atual mantida (Tag Manager e Clarity)</li>
+        <li>Treinamento do painel por videochamada</li>
+        <li>30 dias de ajustes depois de publicar</li>
+      </ul>
+    </div>
+    <div class="retorno">
+      <div class="cartao"><b class="big">2 alunos no anual</b><p>Dois planos anuais (12x R$ 180) somam R$ 4.320. Um aluno novo por mês vindo do Google ou do Instagram paga o site no primeiro bimestre.</p></div>
+      <div class="cartao"><b class="big">Ativo, não despesa</b><p>Páginas por objetivo e artigos continuam trazendo visitas sem pagar por clique, mês após mês.</p></div>
+      <div class="cartao"><b class="big">Autonomia</b><p>Trocar preço, texto, foto ou publicar artigo leva minutos no painel, sem orçamento extra a cada mudança.</p></div>
+      <div class="cartao"><b class="big">Conversas qualificadas</b><p>O WhatsApp já chega com objetivo, local de treino e plano escritos. Menos tempo explicando, mais tempo fechando.</p></div>
+      <p class="cap" style="margin:0">Não inclui: hospedagem e domínio (já contratados), produção de fotos e gestão de anúncios. A fonte Posterama, do site atual, segue com a licença que o Nelson já tem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. próximos passos -->
+<section class="pg" data-n="07">
+  <p class="selo">Próximos passos</p>
+  <h2>Do sim ao site no ar</h2>
+  <ol class="passos">
+    <li><div><b>Aprovação da proposta</b><span>Confirmação e primeira parcela. Os ajustes de texto que o Nelson quiser já entram aqui.</span></div></li>
+    <li><div><b>Revisão do conteúdo</b><span>O Nelson e a Ana Laura revisam os artigos do blog e confirmamos se o atendimento presencial em Palhoça entra no site.</span></div></li>
+    <li><div><b>Publicação</b><span>O site vai para a Hostinger no domínio nelsonnetoteam.com.br, mantendo o endereço da página de consultoria para não perder posição no Google.</span></div></li>
+    <li><div><b>Google e Instagram</b><span>Mapa do site no Search Console, conferência da medição e troca do link da bio para /bio/.</span></div></li>
+    <li><div><b>Treinamento e acompanhamento</b><span>Videochamada para usar o painel e 30 dias de ajustes inclusos.</span></div></li>
+  </ol>
+  <div class="grade2" style="margin-top:9mm;grid-template-columns:1fr 1fr 1fr">
+    <div><img class="shot" src="prints/cel.png" alt="" style="height:96mm;object-fit:cover;object-position:top"><p class="cap">Inicial no celular.</p></div>
+    <div><img class="shot" src="prints/cel-comparacao.png" alt="" style="height:96mm;object-fit:cover;object-position:top"><p class="cap">Comparação em cartões.</p></div>
+    <div><img class="shot" src="prints/bio.png" alt="" style="height:96mm;object-fit:cover;object-position:top"><p class="cap">Link da bio.</p></div>
+  </div>
+  <div class="fim">
+    <h2>Vamos colocar no ar?</h2>
+    <p style="color:#CFCFCF;margin:0">Proposta preparada pela <a href="https://divinadigital.github.io/divina-digital-site">Divina Digital</a> · válida até 19/12/2026 · <a href="https://divinadigital.github.io/nelsonneto-demo/">ver o site novo</a></p>
+  </div>
+</section>
+
+</body>
+</html>
